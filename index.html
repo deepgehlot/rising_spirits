@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[80px] motion-reduce:scroll-auto">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rising Spirits</title>
+
+    <!-- Tailwind CSS CDN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- GSAP CDN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Utopia Std';
+            src: url('./assets/fonts/UtopiaStd-Regular.woff2') format('woff2'),
+                url('./assets/fonts/UtopiaStd-Regular.woff') format('woff'),
+                url('./assets/fonts/UtopiaStd-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+
+</head>
+
+
+
+<body class="m-0 font-['Utopia_Std',Georgia,serif] font-normal bg-[#F5F1E8] text-[#242824] antialiased">
+
+
+    <!-- NAVBAR -->
+
+    <header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 bg-transparent border-b border-transparent transition-all duration-300 motion-reduce:transition-none">
+
+        <div class="max-w-[1440px] mx-auto px-[16px] sm:px-[24px] lg:px-[32px] py-[12px] sm:py-[14px]">
+
+            <div
+                class="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-[clamp(16px,2.5vw,36px)]">
+
+                <!-- Left Navigation -->
+
+                <nav class="hidden lg:flex items-center justify-end gap-[clamp(14px,2vw,40px)] text-[15px] font-normal leading-none text-[#F5F1E8]/90"
+                    aria-label="Left Navigation">
+
+                    <a href="#home" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        Home
+                    </a>
+
+                    <a href="#about" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        About Us
+                    </a>
+
+                    <a href="#our-partners" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        Our Partners
+                    </a>
+
+                </nav>
+
+                <!-- Center Logo -->
+
+                <a href="#home" class="flex items-center justify-center shrink-0">
+
+                    <img src="./assets/img/logo-transparent.png" alt="Rising Spirits Logo"
+                        class="w-[48px] sm:w-[56px] lg:w-[64px] aspect-square object-contain shrink-0">
+
+                </a>
+
+                <!-- Right Navigation -->
+
+                <nav class="hidden lg:flex items-center justify-start gap-[clamp(14px,2vw,40px)] text-[15px] font-normal leading-none text-[#F5F1E8]/90"
+                    aria-label="Right Navigation">
+
+                    <a href="#what-we-do" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        What We Do
+                    </a>
+
+                    <a href="#our-work" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        Our Work
+                    </a>
+
+                    <a href="#contact" class="hover:text-[#C6A15B] transition-colors whitespace-nowrap">
+                        Contact
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Menu Button -->
+
+                <button id="menu-btn" type="button"
+                    class="lg:hidden p-[8px] rounded-[8px] text-[#F5F1E8] hover:bg-white/10 transition-colors"
+                    aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false">
+
+                    <svg id="open-icon" class="w-[24px] h-[24px]" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+
+                    </svg>
+
+                    <svg id="close-icon" class="w-[24px] h-[24px] hidden" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mobile Dropdown Menu -->
+
+        <div id="mobile-menu"
+            class="hidden lg:hidden max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-[#C6A15B]/25 bg-[#17392D]/95 backdrop-blur-md">
+
+            <nav class="max-w-[1280px] mx-auto flex flex-col px-[16px] sm:px-[24px] py-[16px] gap-[4px] text-[15px] font-normal text-[#F5F1E8]"
+                aria-label="Mobile Navigation">
+
+                <a href="#home" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    Home
+                </a>
+
+                <a href="#about" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    About Us
+                </a>
+
+                <a href="#our-partners" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    Our Partners
+                </a>
+
+                <a href="#what-we-do" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    What We Do
+                </a>
+
+                <a href="#our-work" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    Our Work
+                </a>
+
+                <a href="#contact" class="mobile-link px-[12px] py-[10px] rounded-[8px] hover:bg-white/10">
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- HERO BANNER -->
+
+        <section id="home" class="relative w-full min-h-[100svh] overflow-hidden bg-[#17392D]">
+
+            <!-- Background Video -->
+
+            <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+
+                <source src="./assets/hero-banner-vedio.mp4" type="video/mp4">
+
+            </video>
+
+
+            <!-- Banner Content -->
+
+            <div
+                class="relative z-10 max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)] min-h-[100svh] flex items-center pt-[clamp(80px,12svh,96px)] pb-[clamp(24px,7svh,72px)]">
+
+                <div class="max-w-[640px]">
+
+                    <h1
+                        class="font-['Utopia_Std',Georgia,serif] mt-[16px] sm:mt-[20px] text-[38px] sm:text-[52px] lg:text-[55px] font-semibold text-[#F5F1E8] leading-[1.08]">
+
+                        Curating Excellence <br>
+                        In Fine Wine <br>
+                        &amp; Spirits <br>
+
+                        <span class="italic font-medium text-[#C6A15B]">
+                            Since 2001
+                        </span>
+
+                    </h1>
+
+                    <p
+                        class="mt-[18px] sm:mt-[22px] text-[15px] sm:text-[17px] font-normal text-[#F5F1E8]/90 leading-[1.6] max-w-[520px]">
+
+                        India's premier importer of distinguished wines and spirits
+
+                    </p>
+
+                    <div class="mt-[28px] sm:mt-[32px]">
+
+                        <a href="#contact"
+                            class="inline-flex items-center justify-center gap-[8px] bg-[#C6A15B] hover:bg-[#b5914b] text-[#242824] font-semibold text-[15px] sm:text-[16px] px-[32px] sm:px-[40px] py-[13px] rounded-[8px] transition-colors">
+
+                            <span>Contact Us</span>
+
+                            <span aria-hidden="true">&#8599;</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ABOUT US -->
+
+        <section id="about" class="relative w-full bg-[#F5F1E8]" aria-labelledby="about-heading">
+
+
+            <!-- About Heading and Description -->
+
+            <div
+                class="w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)] pt-[clamp(48px,min(10vw,15svh),200px)] pb-[45px] sm:pb-[55px] lg:pb-[65px]">
+
+
+                <!-- Left Side Heading -->
+
+                <div class="w-fit max-w-full">
+
+                    <div class="scroll-reveal" data-start="0.96" data-end="0.79">
+
+                        <h2 id="about-heading"
+                            class="font-['Utopia_Std',Georgia,serif] text-[clamp(30px,8vw,46px)] sm:text-[54px] md:text-[66px] lg:text-[80px] font-semibold leading-[1.08] text-[#17392D] break-words">
+
+                            Who Are We
+
+                        </h2>
+
+                    </div>
+
+
+                    <!-- Italic Subheading -->
+
+                    <div class="scroll-reveal mt-[10px] sm:mt-[14px] lg:mt-[18px]" data-start="0.91" data-end="0.73">
+
+                        <h3
+                            class="font-['Utopia_Std',Georgia,serif] italic font-medium text-[clamp(14px,3.8vw,23px)] sm:text-[26px] md:text-[32px] lg:text-[41px] leading-[1.2] text-[#242824]">
+
+                            <span
+                                class="block break-words sm:text-[26px] md:text-[32px] lg:text-[48px] leading-[1.2] text-[#242824">A
+                                sales and distribution</span>
+                            <span class="block break-words">company, brand promotion,</span>
+                            <span class="block break-words">events and tastings connect .</span>
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Side Description -->
+
+                <div class="flex justify-end mt-[28px] sm:mt-[32px] lg:mt-[10px]">
+
+                    <div class="scroll-reveal w-full sm:w-[85%] lg:w-[46%] xl:w-[44%] max-w-[720px]" data-start="0.91"
+                        data-end="0.72">
+
+                        <p
+                            class="text-[16px] md:text-[clamp(16px,1.15vw,21px)] font-normal leading-[1.65] md:leading-[1.6] text-[#242824]">
+
+                            Rising Spirits helps partner brands connect
+                            with customers through sales, distribution,
+                            brand promotion, events and tastings.
+
+                        </p>
+
+                        <p
+                            class="text-[16px] md:text-[clamp(16px,1.15vw,21px)] font-normal leading-[1.65] md:leading-[1.6] text-[#242824] mt-[16px]">
+
+                            We build lasting relationships with leading hotels,
+                            clubs and distinguished venues, bringing exceptional
+                            wines and spirits to the right audiences through a
+                            thoughtful and refined approach.
+
+                        </p>
+                        <div class="mt-[20px] sm:mt-[24px] flex justify-end">
+                            <a href="#about"
+                                class="group inline-flex flex-col gap-[5px] text-[#17392D] hover:text-[#C6A15B] cursor-pointer transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[10px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+                                        Our Story
+                                    </span>
+
+                                    <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+                                        <path d="M4 12H20" stroke-linecap="round" />
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Full Width Background Image -->
+
+            <div
+                class="relative w-full min-h-[45svh] sm:min-h-[48svh] lg:min-h-[54svh] flex items-end bg-[#17392D] bg-[url('./assets/about-event.jpg')] bg-center bg-cover bg-no-repeat">
+
+
+                <!-- Background Overlay -->
+
+                <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.08)_35%,rgba(0,0,0,0.65)_100%)] md:bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.02)_35%,rgba(0,0,0,0.18)_65%,rgba(0,0,0,0.48)_100%)]"
+                    aria-hidden="true">
+
+                </div>
+
+
+                <!-- Background Image Content -->
+
+                <div
+                    class="relative z-10 w-full max-w-[1920px] mx-auto flex justify-end px-[clamp(16px,6.7vw,128px)] pt-[clamp(48px,8vw,135px)] pb-[36px] sm:pb-[44px] lg:pb-[50px]">
+
+
+                    <!-- Bottom Right Content -->
+
+                    <div class="w-full sm:w-[75%] lg:w-[48%] max-w-[650px] text-right text-white">
+
+
+                        <!-- Company History -->
+
+                        <div class="scroll-reveal" data-start="0.96" data-end="0.83">
+
+                            <p
+                                class="text-[16px] md:text-[clamp(16px,1.35vw,22px)] font-normal leading-[1.65] md:leading-[1.55]">
+
+                                Add company history and year established
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Team Details -->
+
+                        <div class="scroll-reveal mt-[4px] sm:mt-[8px]" data-start="0.96" data-end="0.84">
+
+                            <p
+                                class="text-[16px] md:text-[clamp(16px,1.35vw,22px)] font-normal leading-[1.65] md:leading-[1.55]">
+
+                                Add team details
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Our Story -->
+
+                        <div class="scroll-reveal mt-[14px] sm:mt-[16px] lg:mt-[18px] flex justify-end"
+                            data-start="0.99" data-end="0.91">
+
+                            <a href="#about"
+                                class="group inline-flex flex-col gap-[5px] cursor-pointer hover:text-[#C6A15B] transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-white/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[10px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <!-- <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+
+                                        Our Story
+
+                                    </span> -->
+
+                                    <!-- <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+
+                                        <path d="M4 12H20" stroke-linecap="round" />
+
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+
+                                    </svg> -->
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-white/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- WHAT WE DO SECTION START -->
+
+        <section id="what-we-do" class="relative w-full bg-[#F5F1E8] text-[#17392D]"
+            aria-labelledby="what-we-do-heading">
+
+            <!-- FULL SCREEN HEADING SECTION -->
+
+            <div id="wwd-heading-stage" class="relative w-full min-h-[100svh] flex items-center overflow-hidden">
+
+                <!-- Interactive Background Hover Grid (Desktop / Hover Devices Only) -->
+
+                <div id="wwd-hover-grid"
+                    class="grid [@media(hover:none)_and_(pointer:coarse)]:hidden absolute inset-0 z-0 grid-cols-3 md:grid-cols-4 lg:grid-cols-6 auto-rows-fr gap-[12px] sm:gap-[16px] lg:gap-[20px] p-[16px] sm:p-[24px] lg:p-[32px] pointer-events-none"
+                    aria-hidden="true">
+                </div>
+
+                <div
+                    class="relative z-10 w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)] py-[clamp(32px,min(6vw,10svh),100px)]">
+
+                    <!-- Main Animated Heading -->
+
+                    <h2 id="what-we-do-heading"
+                        class="w-full md:w-[85%] lg:w-[65%] font-brand font-normal text-[clamp(28px,4.8vw,92px)] leading-[1.12] tracking-[-0.035em] text-[#17392D] break-words">
+
+                        What we do best.
+
+                        Connecting exceptional
+
+                        <em class="font-normal italic text-[#8D958B]">
+                            wines and spirits
+                        </em>
+
+                        with the right people,
+
+                        <em class="font-normal italic text-[#8D958B]">
+                            places
+                        </em>
+
+                        and experiences.
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- FULL SCREEN CARDS SECTION -->
+
+            <div id="wwd-cards-stage"
+                class="relative w-full min-h-0 flex items-center justify-center py-[clamp(16px,2.5vw,36px)]">
+
+                <div class="w-full max-w-[1920px] mx-auto px-[clamp(16px,8vw,220px)]">
+
+                    <!-- Cards Grid -->
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 w-full border-t border-l border-[#17392D]/20">
+
+
+                        <!-- CARD 01 - SALES -->
+
+                        <article
+                            class="group relative overflow-hidden flex flex-col items-start min-h-0 min-w-0 border-r border-b border-[#17392D]/20 bg-[#F5F1E8] px-[clamp(16px,3.15vw,56px)] py-[clamp(20px,2.6vw,44px)] transition-colors duration-500 ease-out">
+
+                            <div class="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"
+                                aria-hidden="true">
+                                <img src="./assets/hero-event.jpg" alt=""
+                                    class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <div class="absolute inset-0 bg-[#17392D]/75"></div>
+                            </div>
+
+                            <span
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(34px,4vw,56px)] leading-none tracking-[-0.05em] text-[#C6A15B] transition-colors duration-500">
+                                01
+                            </span>
+
+                            <h3
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(24px,2.5vw,34px)] leading-[1.15] tracking-[-0.025em] text-[#17392D] group-hover:text-[#F5F1E8] group-focus-within:text-[#F5F1E8] transition-colors duration-500 mt-[clamp(12px,1.3vw,18px)]">
+                                Sales
+                            </h3>
+
+                            <p
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(14px,1.2vw,16px)] leading-[1.55] text-[#626960] group-hover:text-[#F5F1E8]/90 group-focus-within:text-[#F5F1E8]/90 transition-colors duration-500 mt-[10px] w-full max-w-[500px] break-words">
+                                Presenting exceptional wines and spirits
+                                to leading hotels, clubs and distinguished
+                                venues, connecting our partner brands
+                                with the right customers.
+                            </p>
+
+                        </article>
+
+
+                        <!-- CARD 02 - DISTRIBUTION -->
+
+                        <article
+                            class="group relative overflow-hidden flex flex-col items-start min-h-0 min-w-0 border-r border-b border-[#17392D]/20 bg-[#F5F1E8] px-[clamp(16px,3.15vw,56px)] py-[clamp(20px,2.6vw,44px)] transition-colors duration-500 ease-out">
+
+                            <div class="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"
+                                aria-hidden="true">
+                                <img src="./assets/img/Samode Haveli/IMG-20261001-WA0003.jpg" alt=""
+                                    class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <div class="absolute inset-0 bg-[#17392D]/75"></div>
+                            </div>
+
+                            <span
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(34px,4vw,56px)] leading-none tracking-[-0.05em] text-[#C6A15B] transition-colors duration-500">
+                                02
+                            </span>
+
+                            <h3
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(24px,2.5vw,34px)] leading-[1.15] tracking-[-0.025em] text-[#17392D] group-hover:text-[#F5F1E8] group-focus-within:text-[#F5F1E8] transition-colors duration-500 mt-[clamp(12px,1.3vw,18px)]">
+                                Distribution
+                            </h3>
+
+                            <p
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(14px,1.2vw,16px)] leading-[1.55] text-[#626960] group-hover:text-[#F5F1E8]/90 group-focus-within:text-[#F5F1E8]/90 transition-colors duration-500 mt-[10px] w-full max-w-[500px] break-words">
+                                Helping our partner brands reach
+                                the customers we serve through
+                                reliable distribution and meaningful
+                                relationships across the hospitality industry.
+                            </p>
+
+                        </article>
+
+
+                        <!-- CARD 03 - BRAND PROMOTION -->
+
+                        <article
+                            class="group relative overflow-hidden flex flex-col items-start min-h-0 min-w-0 border-r border-b border-[#17392D]/20 bg-[#F5F1E8] px-[clamp(16px,3.15vw,56px)] py-[clamp(20px,2.6vw,44px)] transition-colors duration-500 ease-out">
+
+                            <div class="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"
+                                aria-hidden="true">
+                                <img src="./assets/img/The Leela Palace Jaipur/IMG-20260910-WA0033.jpg" alt=""
+                                    class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <div class="absolute inset-0 bg-[#17392D]/75"></div>
+                            </div>
+
+                            <span
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(34px,4vw,56px)] leading-none tracking-[-0.05em] text-[#C6A15B] transition-colors duration-500">
+                                03
+                            </span>
+
+                            <h3
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(24px,2.5vw,34px)] leading-[1.15] tracking-[-0.025em] text-[#17392D] group-hover:text-[#F5F1E8] group-focus-within:text-[#F5F1E8] transition-colors duration-500 mt-[clamp(12px,1.3vw,18px)]">
+                                Brand Promotion
+                            </h3>
+
+                            <p
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(14px,1.2vw,16px)] leading-[1.55] text-[#626960] group-hover:text-[#F5F1E8]/90 group-focus-within:text-[#F5F1E8]/90 transition-colors duration-500 mt-[10px] w-full max-w-[500px] break-words">
+                                Creating opportunities for people
+                                to discover our partner brands through
+                                thoughtful promotional activities,
+                                refined presentation and meaningful engagement.
+                            </p>
+
+                        </article>
+
+
+                        <!-- CARD 04 - EVENTS & TASTINGS -->
+
+                        <article
+                            class="group relative overflow-hidden flex flex-col items-start min-h-0 min-w-0 border-r border-b border-[#17392D]/20 bg-[#F5F1E8] px-[clamp(16px,3.15vw,56px)] py-[clamp(20px,2.6vw,44px)] transition-colors duration-500 ease-out">
+
+                            <div class="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"
+                                aria-hidden="true">
+                                <img src="./assets/about-event.jpg" alt=""
+                                    class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <div class="absolute inset-0 bg-[#17392D]/75"></div>
+                            </div>
+
+                            <span
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(34px,4vw,56px)] leading-none tracking-[-0.05em] text-[#C6A15B] transition-colors duration-500">
+                                04
+                            </span>
+
+                            <h3
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(24px,2.5vw,34px)] leading-[1.15] tracking-[-0.025em] text-[#17392D] group-hover:text-[#F5F1E8] group-focus-within:text-[#F5F1E8] transition-colors duration-500 mt-[clamp(12px,1.3vw,18px)]">
+                                Events &amp; Tastings
+                            </h3>
+
+                            <p
+                                class="relative z-10 font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(14px,1.2vw,16px)] leading-[1.55] text-[#626960] group-hover:text-[#F5F1E8]/90 group-focus-within:text-[#F5F1E8]/90 transition-colors duration-500 mt-[10px] w-full max-w-[500px] break-words">
+                                Bringing partner brands and people
+                                together through curated events and
+                                tastings that create memorable experiences
+                                and a deeper appreciation of fine wines and spirits.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WHAT WE DO SECTION END -->
+
+
+
+
+        <!-- OUR PARTNERS SECTION START -->
+
+
+        <section id="our-partners" class="relative w-full bg-[#F5F1E8]" aria-label="Our Partners">
+
+            <!-- Pinned Partners Stage -->
+
+            <div id="partners-stage" class="relative w-full h-[100svh] overflow-hidden bg-[#F5F1E8]">
+
+                <!-- Main Container -->
+
+                <div class="relative w-full h-full max-w-[1920px] mx-auto">
+
+                    <!-- ==================================
+                 PARTNER 01
+                 GROVER ZAMPA VINEYARDS
+            =================================== -->
+
+                    <article
+                        class="partner-slide absolute inset-0 w-full h-full overflow-y-auto flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-[clamp(12px,3vw,60px)] px-[24px] sm:px-[48px] lg:px-[65px] xl:px-[90px] py-[clamp(12px,4svh,45px)]">
+
+                        <!-- Left Side Content -->
+
+                        <div
+                            class="partner-content order-2 lg:order-1 w-full lg:w-auto lg:flex-[2_1_0%] min-w-0 shrink-0 flex flex-col items-start justify-center lg:pl-[20px] xl:pl-[35px]">
+
+                            <!-- Main Heading -->
+
+                            <h2
+                                class="partner-heading font-brand font-normal text-[clamp(34px,4.6vw,90px)] leading-[1.04] tracking-[-0.045em] text-[#17392D]">
+
+                                <span class="block">
+                                    Grover Zampa
+                                </span>
+
+                                <span class="block italic font-normal text-[#8D958B] mt-[4px] lg:mt-[10px]">
+                                    Vineyards
+                                </span>
+
+                            </h2>
+
+
+                            <!-- Description -->
+
+                            <p
+                                class="partner-description font-dm font-normal text-[clamp(14px,1.25vw,21px)] leading-[1.65] text-[#626960] max-w-[480px] mt-[18px] lg:mt-[30px]">
+                                Discover the character and craftsmanship
+                                of exceptional Indian wines, brought to
+                                distinguished venues through our partnership
+                                with Grover Zampa Vineyards.
+                            </p>
+
+
+                            <!-- Read More Button -->
+
+                            <a href="./grover-zampa.html"
+                                class="partner-button group inline-flex flex-col gap-[5px] mt-[20px] lg:mt-[32px] text-[#17392D] hover:text-[#C6A15B] cursor-pointer transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[10px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+                                        Read more
+                                    </span>
+
+                                    <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+                                        <path d="M4 12H20" stroke-linecap="round" />
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Right Side Image -->
+
+                        <div
+                            class="partner-image-wrapper order-1 lg:order-2 relative w-full lg:w-auto lg:flex-[3_1_0%] h-[clamp(120px,34svh,420px)] lg:h-full min-w-0 shrink-0 overflow-hidden">
+
+                            <img src="./assets/about-event.jpg" alt="Grover Zampa Vineyards"
+                                class="partner-image block w-full h-full object-cover object-center" decoding="async">
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- ==================================
+                 PARTNER 02
+                 SONARYS & CO.
+            =================================== -->
+
+                    <article
+                        class="partner-slide absolute inset-0 w-full h-full overflow-y-auto flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-[clamp(12px,3vw,60px)] px-[24px] sm:px-[48px] lg:px-[65px] xl:px-[90px] py-[clamp(12px,4svh,45px)] invisible opacity-0"
+                        aria-hidden="true" inert>
+
+                        <!-- Left Side Image -->
+
+                        <div
+                            class="partner-image-wrapper order-1 relative w-full lg:w-auto lg:flex-[3_1_0%] h-[clamp(120px,34svh,420px)] lg:h-full min-w-0 shrink-0 overflow-hidden">
+
+                            <img src="./assets/img/Jaipur Marriott/IMG-20260907-WA0006.jpg" alt="Sonarys and Co."
+                                class="partner-image block w-full h-full object-cover object-center" decoding="async">
+
+                        </div>
+
+
+                        <!-- Right Side Content -->
+
+                        <div
+                            class="partner-content order-2 w-full lg:w-auto lg:flex-[2_1_0%] min-w-0 shrink-0 flex flex-col items-start justify-center lg:pl-[20px] xl:pl-[35px]">
+
+                            <!-- Main Heading -->
+
+                            <h2
+                                class="partner-heading font-brand font-normal text-[clamp(34px,4.6vw,90px)] leading-[1.04] tracking-[-0.045em] text-[#17392D]">
+
+                                <span class="block">
+                                    Sonarys
+                                </span>
+
+                                <span class="block italic font-normal text-[#8D958B] mt-[4px] lg:mt-[10px]">
+                                    &amp; Co.
+                                </span>
+
+                            </h2>
+
+
+                            <!-- Description -->
+
+                            <p
+                                class="partner-description font-dm font-normal text-[clamp(14px,1.25vw,21px)] leading-[1.65] text-[#626960] max-w-[480px] mt-[18px] lg:mt-[30px]">
+                                Through our partnership with Sonarys &amp; Co.,
+                                we connect a distinctive portfolio of fine
+                                wines with leading hotels, clubs and
+                                distinguished hospitality venues.
+                            </p>
+
+
+                            <!-- Read More Button -->
+
+                            <a href="./sonarys.html"
+                                class="partner-button group inline-flex flex-col gap-[5px] mt-[20px] lg:mt-[32px] text-[#17392D] hover:text-[#C6A15B] cursor-pointer transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[10px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+                                        Read more
+                                    </span>
+
+                                    <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+                                        <path d="M4 12H20" stroke-linecap="round" />
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- ==================================
+                 PARTNER 03
+                 HIMALAYA SPIRITS
+            =================================== -->
+
+                    <article
+                        class="partner-slide absolute inset-0 w-full h-full overflow-y-auto flex flex-col lg:flex-row items-center justify-start lg:justify-center gap-[clamp(12px,3vw,60px)] px-[24px] sm:px-[48px] lg:px-[65px] xl:px-[90px] py-[clamp(12px,4svh,45px)] invisible opacity-0"
+                        aria-hidden="true" inert>
+
+                        <!-- Left Side Content -->
+
+                        <div
+                            class="partner-content order-2 lg:order-1 w-full lg:w-auto lg:flex-[2_1_0%] min-w-0 shrink-0 flex flex-col items-start justify-center lg:pl-[20px] xl:pl-[35px]">
+
+                            <!-- Main Heading -->
+
+                            <h2
+                                class="partner-heading font-brand font-normal text-[clamp(34px,4.6vw,90px)] leading-[1.04] tracking-[-0.045em] text-[#17392D]">
+
+                                <span class="block">
+                                    Himalaya
+                                </span>
+
+                                <span class="block italic font-normal text-[#8D958B] mt-[4px] lg:mt-[10px]">
+                                    Spirits
+                                </span>
+
+                            </h2>
+
+
+                            <!-- Description -->
+
+                            <p
+                                class="partner-description font-dm font-normal text-[clamp(14px,1.25vw,21px)] leading-[1.65] text-[#626960] max-w-[480px] mt-[18px] lg:mt-[30px]">
+                                Our partnership with Himalaya Spirits
+                                brings distinctive spirits to the right
+                                venues and audiences through thoughtful
+                                presentation and meaningful relationships.
+                            </p>
+
+
+                            <!-- Read More Button -->
+
+                            <a href="./himalaya-spirits.html"
+                                class="partner-button group inline-flex flex-col gap-[5px] mt-[20px] lg:mt-[32px] text-[#17392D] hover:text-[#C6A15B] cursor-pointer transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[10px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+                                        Read more
+                                    </span>
+
+                                    <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+                                        <path d="M4 12H20" stroke-linecap="round" />
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+
+                        </div>
+
+
+                        <!-- Right Side Image -->
+
+                        <div
+                            class="partner-image-wrapper order-1 lg:order-2 relative w-full lg:w-auto lg:flex-[3_1_0%] h-[clamp(120px,34svh,420px)] lg:h-full min-w-0 shrink-0 overflow-hidden">
+
+                            <img src="./assets/img/Samode Haveli/IMG-20261001-WA0005.jpg" alt="Himalaya Spirits"
+                                class="partner-image block w-full h-full object-cover object-center" decoding="async">
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- our partners section  -->
+
+
+
+        <!-- OUR WORK SECTION START -->
+
+
+        <section id="our-work"
+            class="relative w-full overflow-hidden bg-[#F5F1E8] text-[#17392D] mt-[clamp(24px,5vw,100px)] py-[40px] sm:py-[56px] lg:py-[50px]"
+            aria-labelledby="our-work-heading">
+
+            <div
+                class="relative w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)] grid grid-cols-1 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] min-h-0 items-center">
+
+                <!-- LEFT SIDE CONTENT -->
+
+                <div
+                    class="relative z-10 flex flex-col justify-center lg:pr-[clamp(20px,2.5vw,48px)] py-[20px] sm:py-[28px] lg:py-[24px]">
+
+                    <!-- Small Section Label -->
+
+                    <div class="flex items-center gap-[14px] mb-[24px] lg:mb-[30px]">
+
+                    </div>
+
+
+                    <!-- Main Heading -->
+
+                    <h2 id="our-work-heading"
+                        class="font-brand font-normal text-[clamp(30px,4.5vw,86px)] leading-[1.06] tracking-[-0.045em] text-[#17392D]">
+
+                        <span id="work-heading-first" class="block italic font-normal">
+                            Bringing Brands
+                        </span>
+
+                        <span id="work-heading-second" class="block">
+                            Closer to People.
+                        </span>
+
+                    </h2>
+
+
+                    <!-- ==================================
+                 DYNAMIC EVENT NAMES
+            =================================== -->
+
+                    <div id="work-event-list" class="flex flex-col w-full max-w-[440px] mt-[35px] lg:mt-[45px]">
+
+                        <!-- Events generated by JavaScript -->
+
+                    </div>
+
+
+                    <!-- ==================================
+                 DYNAMIC DESCRIPTION
+            =================================== -->
+
+                    <div class="mt-[clamp(24px,4.5vw,85px)]">
+
+                        <p id="work-description"
+                            class="font-dm font-normal text-[clamp(15px,1.15vw,19px)] leading-[1.8] text-[#626960] max-w-[440px]">
+                            Through thoughtfully curated events,
+                            tastings and brand experiences, we bring
+                            our partner brands closer to the people
+                            and places that appreciate them.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+             RIGHT SIDE IMAGE GALLERY
+        =================================== -->
+
+                <div id="work-gallery"
+                    class="relative w-full h-[clamp(220px,65svh,780px)] lg:h-[clamp(280px,calc(100svh-100px),900px)] overflow-hidden grid grid-cols-3 gap-[10px] sm:gap-[18px] xl:gap-[26px]">
+
+                    <!-- ==================================
+                 COLUMN 01
+                 TOP TO BOTTOM
+            =================================== -->
+
+                    <div id="work-column-1" class="work-marquee-column relative w-full h-full min-w-0 overflow-hidden">
+
+                        <div
+                            class="work-marquee-track absolute top-0 left-0 w-full flex flex-col will-change-transform">
+
+                            <!-- Dynamic event images -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================
+                 COLUMN 02
+                 BOTTOM TO TOP
+            =================================== -->
+
+                    <div id="work-column-2" class="work-marquee-column relative w-full h-full min-w-0 overflow-hidden">
+
+                        <div
+                            class="work-marquee-track absolute top-0 left-0 w-full flex flex-col will-change-transform">
+
+                            <!-- Dynamic event images -->
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================
+                 COLUMN 03
+                 TOP TO BOTTOM
+            =================================== -->
+
+                    <div id="work-column-3" class="work-marquee-column relative w-full h-full min-w-0 overflow-hidden">
+
+                        <div
+                            class="work-marquee-track absolute top-0 left-0 w-full flex flex-col will-change-transform">
+
+                            <!-- Dynamic event images -->
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR WORK SECTION END -->
+
+
+
+        <!-- FOUNDER SECTION START -->
+
+        <section id="founder" class="relative w-full bg-[#F5F1E8] text-[#17392D] py-[clamp(32px,5vw,96px)]"
+            aria-labelledby="founder-heading">
+
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)]">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(24px,4vw,64px)] items-center">
+
+                    <!-- Left Side: Editorial Name & Bio -->
+                    <div class="lg:col-span-6 min-w-0 flex flex-col items-start">
+
+                        <h2 id="founder-heading"
+                            class="font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(26px,6.8vw,40px)] sm:text-[42px] lg:text-[44px] xl:text-[54px] leading-[1.08] tracking-[-0.03em] text-[#17392D] break-words">
+                            Swaroop Singh Bhati
+                        </h2>
+
+                        <div
+                            class="mt-[24px] sm:mt-[30px] flex flex-col gap-[14px] sm:gap-[16px] text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.7] text-[#626960] max-w-[560px]">
+                            <p>
+                                With more than 22 years of experience in the beverage industry,
+                                <strong class="font-semibold text-[#17392D]">Mr. Swaroop Singh Bhati</strong>
+                                leads with a clear belief: a fine brand deserves the right place, the right presentation
+                                and a relationship built to last.
+                            </p>
+                            <p>
+                                Through Rising Spirits, he brings this experience to heritage properties, leading
+                                hotels, clubs and other distinguished venues. His focus is on consistent, refined
+                                service that respects the character of each establishment and the expectations of its
+                                guests.
+
+                            </p>
+                        </div>
+
+                        <!-- Luxury More About Us Button -->
+                        <div class="mt-[28px] sm:mt-[34px]">
+                            <a href="#about"
+                                class="group inline-flex flex-col gap-[5px] text-[#17392D] hover:text-[#C6A15B] cursor-pointer transition-colors duration-300">
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] scale-x-0 group-hover:scale-x-100 origin-left transition-all duration-300"></span>
+
+                                <div
+                                    class="flex items-center justify-between gap-[12px] transition-transform duration-300 group-hover:translate-x-[4px]">
+
+                                    <span class="text-[12px] md:text-[14px] font-semibold tracking-[0.09em] uppercase">
+                                        More About Us
+                                    </span>
+
+                                    <svg class="w-[16px] h-[16px] transition-transform duration-300 group-hover:translate-x-[5px]"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        aria-hidden="true">
+                                        <path d="M4 12H20" stroke-linecap="round" />
+                                        <path d="M14 6L20 12L14 18" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+                                <span
+                                    class="block w-full h-px bg-[#17392D]/90 group-hover:bg-[#C6A15B] transition-colors duration-300"></span>
+
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Side: Portrait Image -->
+                    <div class="lg:col-span-6 min-w-0">
+                        <div class="w-full overflow-hidden bg-[#17392D]">
+                            <img src="./assets/our-leadership.jpg" alt="Swaroop Singh Bhati"
+                                class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOUNDER SECTION END -->
+
+
+
+        <!-- CONTACT US SECTION START -->
+
+        <section id="contact" class="relative w-full bg-[#F5F1E8] text-[#17392D] py-[clamp(32px,5vw,96px)]"
+            aria-labelledby="contact-heading">
+
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)]">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(24px,3.5vw,56px)] items-center">
+
+                    <!-- Left Side: Heading, Description, Contact Details & Social Links -->
+                    <div class="lg:col-span-6 min-w-0 flex flex-col">
+
+                        <h2 id="contact-heading"
+                            class="font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(36px,8vw,52px)] sm:text-[62px] lg:text-[74px] xl:text-[88px] leading-[1.06] tracking-[-0.035em] text-[#17392D] break-words">
+                            Get In <span class="italic text-[#C6A15B]">Touch</span>
+                        </h2>
+
+                        <p
+                            class="mt-[14px] sm:mt-[18px] text-[15px] sm:text-[17px] leading-[1.65] text-[#626960] max-w-[440px]">
+                            Have an enquiry or partnership in mind? Reach out to our team.
+                        </p>
+
+                        <!-- Contact Details -->
+                        <div
+                            class="mt-[28px] sm:mt-[36px] grid grid-cols-1 sm:grid-cols-2 gap-[18px] sm:gap-[24px] max-w-[520px]">
+
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[#94743C]">Email</p>
+                                <a href="mailto:info@risingspirits.in"
+                                    class="mt-[4px] inline-block break-all text-[15px] sm:text-[16px] text-[#17392D] hover:text-[#C6A15B] transition-colors">
+                                    info@risingspirits.in
+                                </a>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[#94743C]">Phone</p>
+                                <a href="tel:+919829000000"
+                                    class="mt-[4px] inline-block break-all text-[15px] sm:text-[16px] text-[#17392D] hover:text-[#C6A15B] transition-colors">
+                                    +91 98290 00000
+                                </a>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[#94743C]">Office</p>
+                                <p class="mt-[4px] text-[15px] sm:text-[16px] text-[#17392D]">
+                                    Jaipur, Rajasthan, India
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="mt-[24px] sm:mt-[28px] flex flex-wrap items-center gap-[20px] sm:gap-[28px]">
+
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
+                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
+                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                                    <path stroke-linecap="round" d="M8 11v5M8 8v.5M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3" />
+                                </svg>
+                                <span>LinkedIn</span>
+                            </a>
+
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
+                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z" />
+                                </svg>
+                                <span>Facebook</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right Side: Enquiry Form Card -->
+                    <div class="lg:col-span-6 min-w-0">
+
+                        <div class="w-full bg-transparent text-[#242824] rounded-[12px] p-[clamp(12px,2.5vw,44px)]">
+
+                            <h3
+                                class="font-['Utopia_Std',Georgia,serif] text-[24px] sm:text-[28px] font-normal text-[#17392D]">
+                                Send an Enquiry
+                            </h3>
+
+                            <form id="contact-form"
+                                class="mt-[22px] sm:mt-[26px] flex flex-col gap-[16px] sm:gap-[18px]">
+
+                                <div>
+                                    <label for="contact-name"
+                                        class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                        Full Name
+                                    </label>
+                                    <input id="contact-name" name="name" type="text" required placeholder="Your name"
+                                        class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
+                                </div>
+
+                                <div
+                                    class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1 min-[1280px]:grid-cols-2 gap-[16px]">
+                                    <div>
+                                        <label for="contact-email"
+                                            class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                            Email Address
+                                        </label>
+                                        <input id="contact-email" name="email" type="email" required
+                                            placeholder="you@example.com"
+                                            class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
+                                    </div>
+
+                                    <div>
+                                        <label for="contact-phone"
+                                            class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                            Phone / Company
+                                        </label>
+                                        <input id="contact-phone" name="phone" type="text" placeholder="+91 00000 00000"
+                                            class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-message"
+                                        class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                        Message
+                                    </label>
+                                    <textarea id="contact-message" name="message" rows="4" required
+                                        placeholder="Tell us about your brand, venue, or enquiry..."
+                                        class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 resize-y transition-colors"></textarea>
+                                </div>
+
+                                <div class="pt-[4px]">
+                                    <button type="submit"
+                                        class="w-full inline-flex items-center justify-center gap-[10px] bg-[#17392D] hover:bg-[#204c3c] text-[#F5F1E8] hover:text-[#C6A15B] text-[13px] uppercase tracking-[0.14em] font-semibold py-[14px] px-[24px] rounded-[6px] cursor-pointer transition-colors">
+                                        <span>Send Enquiry</span>
+                                        <span aria-hidden="true">&#8599;</span>
+                                    </button>
+                                </div>
+
+                                <p id="contact-success"
+                                    class="hidden text-[14px] text-[#17392D] font-medium text-center pt-[4px]">
+                                    Thank you! Your enquiry has been received. We will get back to you shortly.
+                                </p>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT US SECTION END -->
+
+
+
+    </main>
+
+
+
+    <!-- FOOTER SECTION START -->
+
+    <footer
+        class="relative w-full bg-[#17392D] text-[#F5F1E8] flex flex-col justify-between pt-[40px] sm:pt-[56px] lg:pt-[64px] pb-[20px] sm:pb-[28px] lg:pb-[32px]">
+
+        <div
+            class="w-full max-w-[1920px] mx-auto px-[clamp(16px,6.7vw,128px)] flex-1 flex flex-col justify-between gap-[clamp(28px,4vw,64px)]">
+
+            <!-- Large Editorial Display Headline -->
+            <div>
+                <h2
+                    class="font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(38px,6.2vw,108px)] leading-[1.04] tracking-[-0.035em] text-[#F5F1E8] max-w-[1320px]">
+                    Let’s connect <em class="italic text-[#C6A15B]">exceptional</em><br class="hidden sm:inline">
+                    <em class="italic text-[#C6A15B]">brands</em> with people.
+                </h2>
+            </div>
+
+            <!-- 3-Column Links & Contact Info -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[36px] sm:gap-[48px] lg:gap-[64px]">
+
+                <!-- Column 1: Partners -->
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]">
+                        Our Partners
+                    </p>
+                    <ul class="flex flex-col gap-[8px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
+                        <li><a href="#our-partners" class="hover:text-[#C6A15B] transition-colors">Grover
+                                Zampa
+                                Vineyards</a></li>
+                        <li><a href="#our-partners" class="hover:text-[#C6A15B] transition-colors">Sonarys
+                                &amp;
+                                Co.</a></li>
+                        <li><a href="#our-partners" class="hover:text-[#C6A15B] transition-colors">Himalaya
+                                Spirits</a>
+                        </li>
+                        <li><a href="#what-we-do" class="hover:text-[#C6A15B] transition-colors">Sales &amp;
+                                Distribution</a></li>
+                        <li><a href="#our-work" class="hover:text-[#C6A15B] transition-colors">Events &amp;
+                                Tastings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Explore -->
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]">
+                        Explore
+                    </p>
+                    <ul class="flex flex-col gap-[8px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
+                        <li><a href="#home" class="hover:text-[#C6A15B] transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-[#C6A15B] transition-colors">About Us</a></li>
+                        <li><a href="#our-partners" class="hover:text-[#C6A15B] transition-colors">Our
+                                Partners</a>
+                        </li>
+                        <li><a href="#what-we-do" class="hover:text-[#C6A15B] transition-colors">What We Do</a>
+                        </li>
+                        <li><a href="#contact" class="hover:text-[#C6A15B] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Us -->
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]">
+                        Contact Us
+                    </p>
+                    <div class="flex flex-col gap-[14px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
+                        <div>
+                            <p class="font-medium text-[#F5F1E8]">Rising Spirits</p>
+                            <a href="mailto:info@risingspirits.in"
+                                class="break-words text-[#F5F1E8]/85 hover:text-[#C6A15B] transition-colors">
+                                info@risingspirits.in
+                            </a>
+                        </div>
+                        <div>
+                            <p class="font-medium text-[#F5F1E8]">Enquiries</p>
+                            <a href="tel:+919829000000"
+                                class="break-words text-[#F5F1E8]/85 hover:text-[#C6A15B] transition-colors">
+                                +91 98290 00000
+                            </a>
+                        </div>
+                        <p class="text-[15px] sm:text-[16px] text-[#94743C]">
+                            Jaipur, Rajasthan, India
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Legal / Copyright Bar -->
+            <div
+                class="pt-[12px] border-t border-[#94743C]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[12px] text-[12px] text-[#F5F1E8]/75">
+                <p>&copy; 2026 Rising Spirits. All rights reserved.</p>
+                <div class="flex flex-wrap items-center gap-[20px]">
+                    <a href="#contact" class="hover:text-[#C6A15B] transition-colors">Privacy Policy</a>
+                    <a href="#contact" class="hover:text-[#C6A15B] transition-colors">Terms &amp; Conditions</a>
+                </div>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- FOOTER SECTION END -->
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./data/home-page.js"></script>
+
+</body>
+
+</html>
