@@ -2350,10 +2350,6 @@ updatePage();
 
         if (!stage || !grid || wwdHoverImages.length === 0) return;
 
-        // Skip on touch-only devices without hover support
-        const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-        if (isTouchOnly) return;
-
         // Build hidden image tiles dynamically from wwdHoverImages array
         const fragment = document.createDocumentFragment();
         const tiles = wwdHoverImages.map((src) => {
@@ -2374,6 +2370,7 @@ updatePage();
         grid.appendChild(fragment);
 
         let activeIndex = -1;
+        let touchHideTimer = null;
 
         function getColumnCount() {
             if (window.innerWidth >= 1024) return 6;
@@ -2397,51 +2394,84 @@ updatePage();
             activeIndex = nextIndex;
         }
 
-        stage.addEventListener('mousemove', (event) => {
-            const rect = stage.getBoundingClientRect();
-            const cols = getColumnCount();
-            const rows = Math.max(1, Math.ceil(tiles.length / cols));
+            function showTileAtPoint(clientX, clientY) {
+                const rect = stage.getBoundingClientRect();
+                const cols = getColumnCount();
+                const rows = Math.max(1, Math.ceil(tiles.length / cols));
 
-            const relX = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 0.9999);
-            const relY = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 0.9999);
+                const relX = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 0.9999);
+                const relY = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 0.9999);
 
-            const col = Math.floor(relX * cols);
-            const row = Math.floor(relY * rows);
-            const index = Math.min(row * cols + col, tiles.length - 1);
+                const col = Math.floor(relX * cols);
+                const row = Math.floor(relY * rows);
+                const index = Math.min(row * cols + col, tiles.length - 1);
 
-            setActiveTile(index);
-        });
+                setActiveTile(index);
+            }
 
-        stage.addEventListener('mouseleave', () => {
-            setActiveTile(-1);
-        });
-    }
+            stage.addEventListener('mousemove', (event) => {
+                showTileAtPoint(event.clientX, event.clientY);
+            });
+
+            stage.addEventListener('mouseleave', () => {
+                setActiveTile(-1);
+            });
+
+            // Mobile / Touch Screen Support
+            stage.addEventListener('touchstart', (event) => {
+                if (touchHideTimer) {
+                    clearTimeout(touchHideTimer);
+                    touchHideTimer = null;
+                }
+                const touch = event.touches[0];
+                if (touch) {
+                    showTileAtPoint(touch.clientX, touch.clientY);
+                }
+            }, { passive: true });
+
+            stage.addEventListener('touchmove', (event) => {
+                const touch = event.touches[0];
+                if (touch) {
+                    showTileAtPoint(touch.clientX, touch.clientY);
+                }
+            }, { passive: true });
+
+            stage.addEventListener('touchend', () => {
+                touchHideTimer = setTimeout(() => {
+                    setActiveTile(-1);
+                }, 700);
+            }, { passive: true });
+
+            stage.addEventListener('touchcancel', () => {
+                setActiveTile(-1);
+            }, { passive: true });
+        }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initWwdHeadingHover, { once: true });
-    } else {
-        initWwdHeadingHover();
-    }
-})();
+            document.addEventListener('DOMContentLoaded', initWwdHeadingHover, { once: true });
+        } else {
+            initWwdHeadingHover();
+        }
+    }) ();
 
-// CONTACT ENQUIRY FORM
-(function () {
-    function initContactForm() {
-        const form = document.getElementById('contact-form');
-        const successMsg = document.getElementById('contact-success');
+    // CONTACT ENQUIRY FORM
+    (function () {
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            const successMsg = document.getElementById('contact-success');
 
-        if (!form || !successMsg) return;
+            if (!form || !successMsg) return;
 
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            successMsg.classList.remove('hidden');
-            form.reset();
-        });
-    }
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                successMsg.classList.remove('hidden');
+                form.reset();
+            });
+        }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initContactForm, { once: true });
-    } else {
-        initContactForm();
-    }
-})();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initContactForm, { once: true });
+        } else {
+            initContactForm();
+        }
+    })();
