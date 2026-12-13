@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[80px] motion-reduce:scroll-auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Rising Spirits</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Utopia Std';
+            src: url('./assets/fonts/UtopiaStd-Regular.woff2') format('woff2'),
+                url('./assets/fonts/UtopiaStd-Regular.woff') format('woff'),
+                url('./assets/fonts/UtopiaStd-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+
+<body class="m-0 font-['Utopia_Std',Georgia,serif] font-normal bg-[#F5F1E8] text-[#242824] antialiased">
+
+    <!-- SHARED HEADER -->
+    <div id="site-header" data-nav-theme="light"></div>
+
+    <main>
+        <!-- CONTACT US SECTION -->
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <div id="site-footer"></div>
+
+    <script src="./data/layout.js"></script>
+    <script>
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+
+        if (contactForm && contactSuccess) {
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                contactSuccess.classList.remove('hidden');
+                contactForm.reset();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

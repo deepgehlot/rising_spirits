@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[80px] motion-reduce:scroll-auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Rising Spirits</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+
+    <style>
+        @font-face {
+            font-family: 'Utopia Std';
+            src: url('./assets/fonts/UtopiaStd-Regular.woff2') format('woff2'),
+                url('./assets/fonts/UtopiaStd-Regular.woff') format('woff'),
+                url('./assets/fonts/UtopiaStd-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+
+<body class="m-0 font-['Utopia_Std',Georgia,serif] font-normal bg-[#F5F1E8] text-[#242824] antialiased">
+
+                <!-- SHARED HEADER -->
+                <div id="site-header" data-nav-theme="light"></div>
+
+    <main>
+        <!-- ABOUT US HERO -->
+        <section id="about-hero" class="relative w-full min-h-[100svh] bg-[#F5F1E8] flex items-center
+                        pt-[88px] sm:pt-[100px] md:pt-[110px] lg:pt-[120px] xl:pt-[130px] 2xl:pt-[200px]
+                        pb-[48px] sm:pb-[56px] md:pb-[64px] lg:pb-[72px] xl:pb-[84px] 2xl:pb-[96px]">
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 items-center gap-[28px] sm:gap-[36px] md:gap-[44px] lg:gap-[48px] xl:gap-[60px] 2xl:gap-[72px]">
+
+                    <!-- Left Column: Heading (visible on load) + Description (reveals on scroll) -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <h1 class="font-['Utopia_Std',Georgia,serif]
+                            text-[48px] sm:text-[70px] md:text-[90px]
+                            lg:text-[120px] xl:text-[150px] 2xl:text-[180px]
+                            font-normal text-[#17392D] leading-[1.02]
+                                tracking-[-0.03em] pt-[12px] sm:pt-[24px] md:pt-[40px] lg:pt-[80px] xl:pt-[140px]
+                                2xl:pt-[220px]
+                                ps-0 sm:ps-[8px] lg:ps-[16px] xl:ps-[20px] 2xl:ps-[23px]">
+                            About us
+                        </h1>
+                        <p id="about-description" class="scroll-reveal
+        mt-[20px] sm:mt-[24px] md:mt-[28px]
+        lg:mt-[30px] xl:mt-[32px] 2xl:mt-[36px]
+        text-[16px] sm:text-[17px] md:text-[18px]
+        lg:text-[20px] xl:text-[22px] 2xl:text-[24px]
+        font-normal
+        text-[#626960]
+        leading-[1.5]
+        max-w-[44ch]
+        ps-[20px]
+        will-change-[transform,opacity]" data-start="0.95" data-end="0.45">
+                            We are wine and spirits specialists dedicated to connecting
+                            exceptional global labels with India’s finest hotels,
+                            heritage properties, and distinguished venues.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Editorial Image -->
+                    <div class="lg:col-span-5 w-full">
+                        <div class="w-full overflow-hidden bg-[#17392D]/5">
+                            <img src="./assets/our-leadership.jpg" alt="Rising Spirits — About Us" class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh]
+                                object-cover object-top">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- OUR JOURNEY & LEADERSHIP START -->
+
+
+        <section id="our-journey" class="relative w-full bg-[#17392D] text-[#F5F1E8]"
+            aria-label="Our Journey and Leadership">
+
+            <div id="journey-stage" class="relative w-full min-h-[100svh]">
+
+                <!-- FIRST SCREEN - OUR JOURNEY -->
+
+
+                <div id="journey-first-screen" class="journey-screen relative w-full
+            min-h-[100svh]
+            flex items-center">
+
+                    <div class="w-full max-w-[1920px] mx-auto
+                grid grid-cols-1 lg:grid-cols-2
+                items-center
+                gap-[35px] lg:gap-[60px] xl:gap-[90px]
+                px-[24px] sm:px-[48px]
+                lg:px-[65px] xl:px-[80px]
+                py-[45px] lg:py-[50px]">
+
+                        <!-- Left Side Image -->
+
+                        <div id="journey-image-wrapper" class="relative w-full
+                    h-[400px] sm:h-[500px]
+                    lg:h-[76svh]
+                    overflow-hidden">
+
+                            <img id="journey-image" src="./assets/our-leadership.jpg" alt="Mr. Swaroop Singh Bhati"
+                                class="block w-full h-full
+                        object-contain object-center" decoding="async">
+
+                        </div>
+
+
+                        <!-- Right Side Content -->
+
+                        <div id="journey-content" class="relative w-full min-w-0
+                    flex flex-col items-start
+                    justify-center">
+
+                            <!-- Small Label -->
+
+                            <div id="journey-label" class="flex items-center
+                        gap-[14px] mb-[20px]">
+
+                                <span class="block w-[40px]
+                            h-px bg-[#C6A15B]"></span>
+
+                                <span class="font-dm font-medium
+                            text-[12px] sm:text-[14px]
+                            uppercase tracking-[0.22em]
+                            text-[#C6A15B]">
+                                    Our Journey
+                                </span>
+
+                            </div>
+
+
+                            <!-- Animated 22+ -->
+
+                            <div class=" flex items-center font-brand font-normal text-[clamp(110px,16vw,290px)]
+                                leading-[1.05] tracking-[-0.065em] text-[#F5F1E8]" aria-label="22 plus">
+
+                                <!-- First 2 -->
+
+                                <span class="inline-block
+                            overflow-hidden
+                            py-[0.05em]" aria-hidden="true">
+
+                                    <span id="journey-digit-one" class="inline-block
+                                will-change-transform">
+                                        2
+                                    </span>
+
+                                </span>
+
+
+                                <!-- Second 2 -->
+
+                                <span class="inline-block
+                            overflow-hidden
+                            py-[0.05em]" aria-hidden="true">
+
+                                    <span id="journey-digit-two" class="inline-block
+                                will-change-transform">
+                                        2
+                                    </span>
+
+                                </span>
+
+
+                                <!-- Plus Symbol -->
+
+                                <span class="inline-block
+                            overflow-hidden
+                            py-[0.05em]
+                                    ml-[5px] sm:ml-[10px]
+                                    text-[0.55em] leading-none" aria-hidden="true">
+
+                                    <span id="journey-plus" class="inline-block
+                                will-change-transform">
+                                        +
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Experience Heading -->
+
+                            <h2 id="journey-experience" class="font-brand font-normal
+                        text-[clamp(30px,3.5vw,65px)]
+                        leading-[1.12]
+                        tracking-[-0.025em]">
+
+                                <span class="block">
+                                    Years of
+                                </span>
+
+                                <span class="block italic
+                            text-[#C6A15B]">
+                                    Industry Experience
+                                </span>
+
+                            </h2>
+
+
+                            <!-- Short Description -->
+
+                            <p id="journey-description" class="font-dm font-normal
+                        text-[clamp(15px,1.2vw,21px)]
+                        leading-[1.7]
+                        text-[#F5F1E8]/80
+                        mt-[28px] lg:mt-[40px]">
+                                Built on experience.
+                                Driven by relationships.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SECOND SCREEN - OUR LEADERSHIP -->
+
+
+                <div id="journey-second-screen" class="journey-screen relative w-full
+            min-h-[100svh]
+            flex items-center justify-center
+            bg-[#17392D]">
+
+                    <div id="journey-leadership-content" class="w-full max-w-[1920px] mx-auto
+                px-[24px] sm:px-[48px]
+                lg:px-[80px] xl:px-[120px]
+                py-[55px] lg:py-[65px]">
+
+                        <div class="w-full lg:w-[85%]
+                    xl:w-[78%] max-w-[1250px]">
+
+                            <!-- Small Label -->
+
+                            <div class="journey-leader-item
+                        flex items-center gap-[14px]
+                        mb-[22px] lg:mb-[28px]">
+
+                                <span class="block w-[40px]
+                            h-px bg-[#C6A15B]"></span>
+
+                                <span class="font-dm
+                            text-[12px] sm:text-[14px]
+                            uppercase tracking-[0.22em]
+                            text-[#C6A15B]">
+                                    Our Leadership
+                                </span>
+
+                            </div>
+
+
+                            <!-- Name -->
+
+                            <h2 class="journey-leader-item
+                        font-brand font-normal
+                        text-[clamp(34px,5vw,90px)]
+                        leading-[1.08]
+                        tracking-[-0.035em]
+                        text-[#F5F1E8]">
+                                SWAROOP SINGH BHATI
+                            </h2>
+
+
+                            <!-- Company Name -->
+
+                            <p class="journey-leader-item
+                        font-brand font-normal italic
+                        text-[clamp(24px,2.8vw,45px)]
+                        leading-[1.2]
+                        text-[#C6A15B]
+                        mt-[8px]">
+                                Rising Spirits
+                            </p>
+
+
+                            <!-- Divider -->
+
+                            <div class="journey-leader-item
+                        w-[70px] h-px
+                        bg-[#C6A15B]/60
+                        my-[24px] lg:my-[30px]"></div>
+
+
+                            <!-- Leadership Description -->
+
+                            <div class="flex flex-col
+                        gap-[18px] lg:gap-[22px]
+                        font-dm font-normal
+                        text-[clamp(15px,1.35vw,23px)]
+                        leading-[1.75]
+                        text-[#F5F1E8]/85">
+
+                                <p class="journey-leader-item">
+
+                                    With more than 22 years of
+                                    experience in the beverage industry,
+
+                                    <strong class="font-semibold text-[#F5F1E8]">
+                                        Mr. Swaroop Singh Bhati
+                                    </strong>
+
+                                    leads with a clear belief:
+                                    a fine brand deserves the right place,
+                                    the right presentation and a relationship
+                                    built to last.
+
+                                </p>
+
+
+                                <p class="journey-leader-item">
+
+                                    Through Rising Spirits, he brings
+                                    this experience to heritage properties,
+                                    leading hotels, clubs and other
+                                    distinguished venues. His focus is on
+                                    consistent, refined service that respects
+                                    the character of each establishment
+                                    and the expectations of its guests.
+
+                                </p>
+
+
+                                <p class="journey-leader-item">
+
+                                    Mr. Bhati works to secure a place
+                                    for our partner brands on hotel
+                                    beverage menus. By connecting the
+                                    right labels with the right properties,
+                                    he helps our partners reach discerning
+                                    customers and helps venues strengthen
+                                    their wine and spirits offering.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OUR JOURNEY & LEADERSHIP END -->
+
+        <!-- OUR MISSION & VISION START -->
+
+        <section id="mission-vision" class="relative w-full overflow-hidden bg-[#F5F1E8]
+           py-[60px] sm:py-[70px] lg:py-[7.8vw]
+           font-['Utopia_Std',Georgia,serif]">
+
+            <div class="relative w-full max-w-[1920px] mx-auto">
+
+                <!-- =====================================
+             FIRST ROW - HEADING & MISSION
+        ====================================== -->
+
+                <div class="relative w-full
+                    flex flex-col lg:block
+                    lg:min-h-[17.5vw]
+                    2xl:min-h-[280px]">
+
+                    <!-- Main Heading -->
+
+                    <div class="relative
+                        w-full lg:w-[42%]
+                        px-[24px] sm:px-[48px]
+                        lg:pl-[7.7%] lg:pr-0
+                        mb-[40px] lg:mb-0
+                        lg:pt-[0.5vw]">
+
+                        <h2 class="text-[clamp(44px,5.5vw,105px)]
+                           leading-[1.12]
+                           tracking-[-0.025em]
+                           font-normal
+                           text-[#17392D]">
+
+                            <span class="block lg:whitespace-nowrap">
+                                Our Mission
+                            </span>
+
+                            <span class="block text-[#C6A15B]">
+                                &amp; Vision
+                            </span>
+
+                        </h2>
+
+                        <!-- Accent Line -->
+
+                        <div class="flex flex-col gap-[5px]
+                            mt-[20px] lg:mt-[1.8vw]">
+
+                            <span class="block
+                                 w-[120px] lg:w-[12.2vw]
+                                 max-w-[195px]
+                                 h-[3px]
+                                bg-[#17392D]">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Mission Background Panel -->
+
+                    <div class="relative
+                        lg:absolute
+                        lg:top-1/2 lg:-translate-y-1/2
+                        lg:right-0
+                        w-full lg:w-[48.5%]
+                        lg:min-h-[16.7vw]
+                        2xl:min-h-[268px]
+                        bg-[#FAF7F0]
+                        border-y border-l border-[#C6A15B]/25
+                        shadow-[0_12px_32px_rgba(23,57,45,0.06)]
+                        flex flex-col lg:flex-row
+                        items-center
+                        px-[24px] sm:px-[48px]
+                        lg:pl-[14.7vw] lg:pr-[7.7vw]
+                        py-[30px] lg:py-[2vw]">
+
+                        <!-- Mission Circular Image -->
+
+                        <div class="relative
+                            lg:absolute
+                            lg:left-0 lg:top-1/2
+                            lg:-translate-x-1/2
+                            lg:-translate-y-1/2
+                            w-[210px] sm:w-[250px]
+                            lg:w-[18.5vw]
+                            max-w-[355px]
+                            aspect-square
+                            rounded-full
+                            border-2 border-[#C6A15B]/45
+                            overflow-hidden
+                            shrink-0
+                            mb-[28px] lg:mb-0">
+
+                            <img src="./assets/our-mission.jpg" alt="Rising Spirits Mission" loading="lazy" class="block w-full h-full
+                               object-cover object-center">
+
+                            <!-- Soft Warm Image Tint -->
+
+                            <div class="absolute inset-0
+                                bg-[#17392D]/10
+                                pointer-events-none">
+                            </div>
+
+                        </div>
+
+
+                        <!-- Mission Content -->
+
+                        <div class="relative w-full
+                            text-center lg:text-left">
+
+                            <h3 class="text-[clamp(30px,3vw,58px)]
+                               leading-[1.1]
+                               font-normal
+                               text-[#17392D]
+                               mb-[10px]">
+
+                                Mission
+
+                            </h3>
+
+                            <p class="text-[clamp(15px,1.2vw,23px)]
+                              leading-[1.5]
+                              font-normal
+                              text-[#626960]">
+
+                                To connect exceptional wines and spirits
+                                with distinguished hospitality establishments
+                                through thoughtful representation, reliable
+                                service and meaningful brand experiences.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+             SECOND ROW - VISION
+        ====================================== -->
+
+                <div class="relative w-full
+                    mt-[45px] sm:mt-[60px]
+                    lg:mt-[5vw]
+                    lg:min-h-[17.5vw]
+                    2xl:min-h-[280px]">
+
+                    <!-- Vision Background Panel -->
+
+                    <div class="relative
+                        lg:absolute
+                        lg:top-1/2 lg:-translate-y-1/2
+                        lg:left-0
+                        w-full lg:w-[48.5%]
+                        lg:min-h-[16.7vw]
+                        2xl:min-h-[268px]
+                        bg-[#FAF7F0]
+                        border-y border-r border-[#C6A15B]/25
+                        shadow-[0_12px_32px_rgba(23,57,45,0.06)]
+                        flex flex-col-reverse lg:flex-row
+                        items-center
+                        px-[24px] sm:px-[48px]
+                        lg:pl-[7.7vw] lg:pr-[14.7vw]
+                        py-[30px] lg:py-[2vw]">
+
+                        <!-- Vision Content -->
+
+                        <div class="relative w-full
+                            text-center lg:text-right">
+
+                            <h3 class="text-[clamp(30px,3vw,58px)]
+                               leading-[1.1]
+                               font-normal
+                               text-[#17392D]
+                               mb-[10px]">
+
+                                Vision
+
+                            </h3>
+
+                            <p class="text-[clamp(15px,1.2vw,23px)]
+                              leading-[1.5]
+                              font-normal
+                              text-[#626960]">
+
+                                To become a trusted partner in India's
+                                premium beverage and hospitality industry,
+                                building lasting relationships between
+                                exceptional brands and discerning customers.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Vision Circular Image -->
+
+                        <div class="relative
+                            lg:absolute
+                            lg:right-0 lg:top-1/2
+                            lg:translate-x-1/2
+                            lg:-translate-y-1/2
+                            w-[210px] sm:w-[250px]
+                            lg:w-[18.5vw]
+                            max-w-[355px]
+                            aspect-square
+                            rounded-full
+                            border-2 border-[#C6A15B]/45
+                            overflow-hidden
+                            shrink-0
+                            mb-[28px] lg:mb-0">
+
+                            <img src="./assets/our-vision.jpg" alt="Rising Spirits Vision" loading="lazy" class="block w-full h-full
+                               object-cover object-center">
+
+                            <!-- Soft Golden Image Tint -->
+
+                            <div class="absolute inset-0
+                                bg-[#C6A15B]/12
+                                pointer-events-none">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OUR MISSION & VISION END -->
+    </main>
+
+            <!-- SHARED FOOTER -->
+            <div id="site-footer"></div>
+
+    <script src="./data/layout.js"></script>
+    <script>
+        const aboutDescription = document.getElementById('about-description');
+
+        if (aboutDescription && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.fromTo(
+                aboutDescription,
+                { opacity: 0, y: 28 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#about-hero',
+                        start: 'top+=10 top',
+                        end: 'top+=160 top',
+                        scrub: 0.5
+                    }
+                }
+            );
+        } else if (aboutDescription) {
+            const updateFallback = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                aboutDescription.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                if (scrollTop > 20) {
+                    aboutDescription.style.opacity = '1';
+                    aboutDescription.style.transform = 'translateY(0)';
+                } else {
+                    aboutDescription.style.opacity = '0';
+                    aboutDescription.style.transform = 'translateY(28px)';
+                }
+            };
+            window.addEventListener('scroll', updateFallback, { passive: true });
+            updateFallback();
+        }
+    </script>
+    <script src="./data/home-page.js"></script>
+
+</body>
+
+</html>
