@@ -28,7 +28,389 @@
     <div id="site-header" data-nav-theme="light"></div>
 
     <main>
-        <!-- CONTACT US SECTION -->
+        <!-- CONTACT US SECTION hero section  -->
+        <section id="about-hero" class="relative w-full min-h-[100svh] bg-[#F5F1E8] flex items-center
+                        pt-[88px] sm:pt-[100px] md:pt-[110px] lg:pt-[120px] xl:pt-[130px] 2xl:pt-[180px]
+                        pb-[48px] sm:pb-[56px] md:pb-[64px] lg:pb-[72px] xl:pb-[84px] 2xl:pb-[96px]">
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 items-center gap-[28px] sm:gap-[36px] md:gap-[44px] lg:gap-[48px] xl:gap-[60px] 2xl:gap-[72px]">
+
+                    <!-- Left Column: Heading (visible on load) + Description (reveals on scroll) -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <h1 class="font-['Utopia_Std',Georgia,serif]
+                            text-[40px] sm:text-[56px] md:text-[72px]
+                            lg:text-[76px] xl:text-[96px] 2xl:text-[120px]
+                            whitespace-nowrap
+                            font-normal text-[#17392D] leading-[1.02]
+                                tracking-[-0.03em] pt-[12px] sm:pt-[24px] md:pt-[40px] lg:pt-[80px] xl:pt-[140px]
+                                2xl:pt-[220px]
+                                ps-0 sm:ps-[8px] lg:ps-[16px] xl:ps-[20px] 2xl:ps-[23px]">
+                            Contact Us
+                        </h1>
+                    </div>
+
+                    <!-- Right Column: Editorial Image -->
+                    <div class="lg:col-span-5 w-full">
+                        <div class="w-full overflow-hidden bg-[#17392D]/5">
+                            <img src="./assets/our-leadership.jpg" alt="Rising Spirits — About Us" class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh]
+                                object-cover object-top">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- contact us hero end -->
+
+        <!-- CONTACT SECTION START -->
+
+        <section id="contact-section" class="relative w-full min-h-[100svh]
+           flex items-center
+           bg-[#F5F1E8]
+           py-[40px] md:py-[45px] lg:py-[30px]
+           font-['DM_Sans',Arial,sans-serif]">
+
+            <div class="w-[90%] md:w-[85%]
+                lg:w-[80%] xl:w-[76%]
+                max-w-[1440px] mx-auto">
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="grid grid-cols-1 sm:grid-cols-3
+                    gap-[20px] md:gap-[30px]
+                    mb-[25px] lg:mb-[30px]">
+
+                    <!-- Phone Number -->
+
+                    <div>
+
+                        <h3 class="text-[11px] md:text-[12px]
+                           uppercase tracking-[0.18em]
+                           font-medium text-[#94743C]
+                           mb-[6px]">
+
+                            Phone
+
+                        </h3>
+
+                        <a href="tel:+919829000000" class="font-['Utopia_Std',Georgia,serif]
+                           text-[17px] xl:text-[20px]
+                           text-[#17392D]
+                           hover:text-[#94743C]
+                           transition-colors duration-300">
+
+                            +91 98290 00000
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Email Address -->
+
+                    <div>
+
+                        <h3 class="text-[11px] md:text-[12px]
+                           uppercase tracking-[0.18em]
+                           font-medium text-[#94743C]
+                           mb-[6px]">
+
+                            Email
+
+                        </h3>
+
+                        <a href="mailto:info@risingspirits.in" class="font-['Utopia_Std',Georgia,serif]
+                           text-[17px] xl:text-[20px]
+                           text-[#17392D] break-all
+                           hover:text-[#94743C]
+                           transition-colors duration-300">
+
+                            info@risingspirits.in
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Office Address -->
+
+                    <div>
+
+                        <h3 class="text-[11px] md:text-[12px]
+                           uppercase tracking-[0.18em]
+                           font-medium text-[#94743C]
+                           mb-[6px]">
+
+                            Address
+
+                        </h3>
+
+                        <p class="font-['Utopia_Std',Georgia,serif]
+                          text-[17px] xl:text-[20px]
+                          leading-[1.4] text-[#17392D]">
+
+                            Rising Spirits, India
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GOOGLE MAP -->
+
+                <div class="relative w-full
+                    h-[250px] sm:h-[280px]
+                    lg:h-[34svh]
+                    lg:min-h-[200px]
+                    lg:max-h-[360px]
+                    overflow-hidden
+                    bg-[#E8E8DE]">
+
+                    <iframe src="https://maps.google.com/maps?q=India&t=m&z=5&output=embed"
+                        title="Rising Spirits Location" width="100%" height="100%" loading="lazy" allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade" class="block w-full h-full
+                       border-0 grayscale opacity-85">
+                    </iframe>
+
+                </div>
+
+
+                <!-- DIRECTIONS AND CONTACT FORM -->
+
+                <div class="relative grid grid-cols-1
+                    lg:grid-cols-[30%_1fr]
+                    gap-[30px] lg:gap-[10%]
+                    items-start">
+
+
+                    <!-- LEFT SIDE - DIRECTIONS BOX -->
+
+                    <div class="relative z-10
+                        w-full lg:w-[95%]
+                        lg:ml-[8%]
+                        mt-[20px] lg:-mt-[90px]
+                        px-[20px] xl:px-[25px]
+                        pt-[25px] lg:pt-[115px]
+                        pb-[25px]
+                        pointer-events-none">
+
+                        <h3 class="font-['Utopia_Std',Georgia,serif]
+                           text-[25px] xl:text-[30px]
+                           font-normal text-[#17392D]
+                           leading-[1.2]
+                           mb-[12px]">
+
+                            Let's Connect
+
+                        </h3>
+
+                        <p class="text-[14px] xl:text-[15px]
+                          font-normal leading-[1.7]
+                          text-[#626960]">
+
+                            Connect with Rising Spirits to explore
+                            exceptional wines and spirits, meaningful
+                            partnerships and refined hospitality
+                            experiences.
+
+                        </p>
+
+
+                        <!-- Get Directions Button -->
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=India" target="_blank"
+                            rel="noopener noreferrer" class="group inline-flex
+                           items-center justify-center
+                           gap-[12px]
+                           mt-[20px]
+                           px-[28px] py-[12px]
+                           bg-[#E7E8DF]
+                           border border-[#17392D]
+                           text-[#17392D]
+                           font-['Utopia_Std',Georgia,serif]
+                           text-[14px] xl:text-[16px]
+                           transition-colors duration-600
+                           hover:bg-[#17392d]
+                           hover:text-[#c6a15b]
+                           pointer-events-auto">
+
+                            Get Directions
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE - CONTACT FORM -->
+
+                    <div class="w-full pt-0 lg:pt-[25px]">
+
+                        <form id="contact-form" method="post" class="w-full">
+
+                            <!-- NAME AND EMAIL -->
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2
+                                gap-[18px] sm:gap-[20px]
+                                mb-[18px]">
+
+                                <!-- Name -->
+
+                                <div class="w-full">
+
+                                    <label for="contact-name" class="block
+                                       font-['Utopia_Std',Georgia,serif]
+                                       text-[16px]
+                                       text-[#17392D]">
+
+                                        Name
+
+                                    </label>
+
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" required class="block w-full
+                                       bg-transparent
+                                       border-0 border-b
+                                       border-[#17392D]/70
+                                       rounded-none
+                                       py-[6px] px-0
+                                       text-[16px]
+                                       text-[#17392D]
+                                       outline-none
+                                       focus:border-[#C6A15B]
+                                       transition-colors duration-300">
+
+                                </div>
+
+
+                                <!-- Email -->
+
+                                <div class="w-full">
+
+                                    <label for="contact-email" class="block
+                                       font-['Utopia_Std',Georgia,serif]
+                                       text-[16px]
+                                       text-[#17392D]">
+
+                                        Email Address
+
+                                    </label>
+
+                                    <input type="email" id="contact-email" name="email" autocomplete="email" required
+                                        class="block w-full
+                                       bg-transparent
+                                       border-0 border-b
+                                       border-[#17392D]/70
+                                       rounded-none
+                                       py-[6px] px-0
+                                       text-[16px]
+                                       text-[#17392D]
+                                       outline-none
+                                       focus:border-[#C6A15B]
+                                       transition-colors duration-300">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PHONE NUMBER -->
+
+                            <div class="w-full mb-[18px]">
+
+                                <label for="contact-phone" class="block
+                                   font-['Utopia_Std',Georgia,serif]
+                                   text-[16px]
+                                   text-[#17392D]">
+
+                                    Phone Number
+
+                                </label>
+
+                                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" required class="block w-full
+                                   bg-transparent
+                                   border-0 border-b
+                                   border-[#17392D]/70
+                                   rounded-none
+                                   py-[6px] px-0
+                                   text-[16px]
+                                   text-[#17392D]
+                                   outline-none
+                                   focus:border-[#C6A15B]
+                                   transition-colors duration-300">
+
+                            </div>
+
+
+                            <!-- MESSAGE -->
+
+                            <div class="w-full mb-[18px]">
+
+                                <label for="contact-message" class="block
+                                   font-['Utopia_Std',Georgia,serif]
+                                   text-[16px]
+                                   text-[#17392D]">
+
+                                    Message
+
+                                </label>
+
+                                <textarea id="contact-message" name="message" rows="2" required class="block w-full
+                                   min-h-[55px]
+                                   bg-transparent
+                                   border-0 border-b
+                                   border-[#17392D]/70
+                                   rounded-none
+                                   py-[6px] px-0
+                                   text-[16px]
+                                   leading-[1.5]
+                                   text-[#17392D]
+                                   outline-none
+                                   resize-y
+                                   focus:border-[#C6A15B]
+                                   transition-colors duration-300"></textarea>
+
+                            </div>
+
+
+                            <!-- SUBMIT BUTTON -->
+
+                            <div class="flex justify-end">
+
+                                <button type="submit" class="inline-flex
+                                   items-center justify-center
+                                   border-[1.5px] border-[#17392D]
+                                   bg-transparent
+                                   text-[#17392D]
+                                   font-['Utopia_Std',Georgia,serif]
+                                   text-[16px]
+                                   px-[32px] py-[10px]
+                                   cursor-pointer
+                                   transition-colors duration-300
+                                    hover:bg-[#17392d]
+                           hover:text-[#c6a15b]">
+
+                                    Submit
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION END -->
+
+
+
 
     </main>
 

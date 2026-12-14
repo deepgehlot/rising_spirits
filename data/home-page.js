@@ -127,12 +127,6 @@
 
     window.addEventListener('resize', () => {
 
-        if (window.innerWidth >= 1024) {
-
-            setMobileMenu(false);
-
-        }
-
         handleScroll();
 
     });
@@ -369,6 +363,8 @@
 
                     // HEADING SCROLL TIMELINE
 
+                    const canPin = stage.offsetHeight <= window.innerHeight + 2;
+
                     const timeline = gsap.timeline({
 
                         defaults: {
@@ -381,9 +377,13 @@
 
                             trigger: stage,
 
-                            start: 'top top',
+                            start: canPin ? 'top top' : 'top 80%',
 
                             end: function () {
+
+                                if (!canPin) {
+                                    return 'bottom 35%';
+                                }
 
                                 return '+=' + Math.max(
 
@@ -399,10 +399,9 @@
 
                             // Pin only when heading fits the viewport
 
-                            pin: stage.offsetHeight <=
-                                window.innerHeight + 2,
+                            pin: canPin,
 
-                            pinSpacing: true,
+                            pinSpacing: canPin,
 
 
                             // Connect animation to scroll
@@ -716,7 +715,7 @@
 
                     desktop: '(min-width: 1024px)',
 
-                    enoughHeight: '(min-height: 700px)',
+                    enoughHeight: '(min-height: 480px)',
 
                     reducedMotion:
                         '(prefers-reduced-motion: reduce)'
@@ -2282,13 +2281,17 @@
             const fragment = document.createDocumentFragment();
             const tiles = wwdHoverImages.map((src) => {
                 const tile = document.createElement('div');
-                tile.className = 'relative w-full h-full min-h-0 overflow-hidden rounded-[6px] opacity-0 scale-[0.92] transition-all duration-500 ease-out will-change-transform';
+                tile.className = 'relative w-full h-full min-h-0 overflow-hidden rounded-[6px] will-change-transform';
+                tile.style.opacity = '0';
+                tile.style.transform = 'scale(0.92)';
+                tile.style.transition = 'opacity 500ms ease-out, transform 500ms ease-out';
 
                 const img = document.createElement('img');
                 img.src = src;
                 img.alt = '';
                 img.decoding = 'async';
-                img.className = 'w-full h-full object-cover opacity-55';
+                img.className = 'w-full h-full object-cover';
+                img.style.opacity = '0.55';
 
                 tile.appendChild(img);
                 fragment.appendChild(tile);
@@ -2310,13 +2313,13 @@
                 if (nextIndex === activeIndex) return;
 
                 if (activeIndex >= 0 && tiles[activeIndex]) {
-                    tiles[activeIndex].classList.remove('opacity-100', 'scale-100');
-                    tiles[activeIndex].classList.add('opacity-0', 'scale-[0.92]');
+                    tiles[activeIndex].style.opacity = '0';
+                    tiles[activeIndex].style.transform = 'scale(0.92)';
                 }
 
                 if (nextIndex >= 0 && tiles[nextIndex]) {
-                    tiles[nextIndex].classList.remove('opacity-0', 'scale-[0.92]');
-                    tiles[nextIndex].classList.add('opacity-100', 'scale-100');
+                    tiles[nextIndex].style.opacity = '1';
+                    tiles[nextIndex].style.transform = 'scale(1)';
                 }
 
                 activeIndex = nextIndex;
@@ -2324,6 +2327,19 @@
 
             function showTileAtPoint(clientX, clientY) {
                 const rect = stage.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                const isInside =
+                    clientX >= rect.left &&
+                    clientX <= rect.right &&
+                    clientY >= rect.top &&
+                    clientY <= rect.bottom;
+
+                if (!isInside) {
+                    setActiveTile(-1);
+                    return;
+                }
+
                 const cols = getColumnCount();
                 const rows = Math.max(1, Math.ceil(tiles.length / cols));
 
@@ -2337,11 +2353,17 @@
                 setActiveTile(index);
             }
 
-            stage.addEventListener('mousemove', (event) => {
-                showTileAtPoint(event.clientX, event.clientY);
-            });
+            document.addEventListener('pointermove', (event) => {
+                if (event.pointerType !== 'touch') {
+                    showTileAtPoint(event.clientX, event.clientY);
+                }
+            }, { passive: true });
 
-            stage.addEventListener('mouseleave', () => {
+            document.addEventListener('mousemove', (event) => {
+                showTileAtPoint(event.clientX, event.clientY);
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
                 setActiveTile(-1);
             });
 
@@ -2527,6 +2549,7 @@
                     // Prevent content from getting cut on small screens.
 
                     const viewportHeight = window.innerHeight;
+                    const isDesktopViewport = window.innerWidth >= 1024 && viewportHeight >= 520;
 
                     const requiredHeight = Math.max(
 
@@ -2537,614 +2560,605 @@
                     );
 
 
-                    // On short screens, keep normal document scrolling
-                    // if all content cannot fit inside the viewport.
+                    // On mobile/tablet or very short screens, keep normal
+                    // document scrolling and animate both screens on scroll.
 
-                    if (requiredHeight > viewportHeight + 8) {
+                        if (!isDesktopViewport && requiredHeight > viewportHeight + 8) {
 
-                        const mobileTimeline = gsap.timeline({
+                            const mobileTimeline = gsap.timeline({
+
+                                scrollTrigger: {
+
+                                    trigger: firstDigit,
+
+                                    start: 'top 90%',
+
+                                    end: 'bottom 40%',
+
+                                    scrub: settings.scrub,
+
+                                    invalidateOnRefresh: true
+
+                                }
+
+                            });
+
+                            mobileTimeline.fromTo(
+
+                                firstDigit,
+
+                                {
+                                    yPercent: 110,
+                                    autoAlpha: 0
+                                },
+
+                                {
+                                    yPercent: 0,
+                                    autoAlpha: 1,
+                                    duration: 1,
+                                    ease: 'none'
+                                },
+
+                                0
+
+                            );
+
+                            mobileTimeline.fromTo(
+
+                                secondDigit,
+
+                                {
+                                    yPercent: -110,
+                                    autoAlpha: 0
+                                },
+
+                                {
+                                    yPercent: 0,
+                                    autoAlpha: 1,
+                                    duration: 1,
+                                    ease: 'none'
+                                },
+
+                                0
+
+                            );
+
+                            mobileTimeline.fromTo(
+
+                                plus,
+
+                                {
+                                    autoAlpha: 0,
+                                    scale: 0.7
+                                },
+
+                                {
+                                    autoAlpha: 1,
+                                    scale: 1,
+                                    duration: 0.4
+                                }
+
+                            );
+
+                            return;
+
+                        }
+
+
+                        // ==================================
+                        // CREATE SINGLE PINNED SCREEN
+                        // ==================================
+
+                        gsap.set(stage, {
+
+                            height: viewportHeight,
+
+                            overflow: 'hidden'
+
+                        });
+
+
+                        gsap.set(
+                            [firstScreen, secondScreen],
+                            {
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                width: '100%',
+                                height: '100%',
+                                minHeight: 0,
+                                overflowY: 'auto'
+                            }
+                        );
+
+
+                        // ==================================
+                        // INITIAL STATES
+                        // ==================================
+
+                        gsap.set(firstScreen, {
+
+                            autoAlpha: 1,
+
+                            zIndex: 2
+
+                        });
+
+                        gsap.set(secondScreen, {
+
+                            autoAlpha: 0,
+
+                            zIndex: 3
+
+                        });
+
+
+                        // Image hidden initially
+
+                        gsap.set(imageWrapper, {
+
+                            clipPath: 'inset(100% 0% 0% 0%)'
+
+                        });
+
+                        gsap.set(image, {
+
+                            scale: 1.06
+
+                        });
+
+
+                        // First digit comes from bottom
+
+                        gsap.set(firstDigit, {
+
+                            yPercent: 110,
+
+                            autoAlpha: 0
+
+                        });
+
+
+                        // Second digit comes from top
+
+                        gsap.set(secondDigit, {
+
+                            yPercent: -110,
+
+                            autoAlpha: 0
+
+                        });
+
+
+                        // Plus symbol
+
+                        gsap.set(plus, {
+
+                            autoAlpha: 0,
+
+                            scale: 0.7
+
+                        });
+
+
+                        // Remaining journey content
+
+                        gsap.set(
+
+                            [label, experience, description],
+
+                            {
+
+                                autoAlpha: 0,
+
+                                y: 30
+
+                            }
+
+                        );
+
+
+                        // Leadership content hidden
+
+                        gsap.set(leadershipItems, {
+
+                            autoAlpha: 0,
+
+                            y: 40
+
+                        });
+
+
+                        // Accessibility
+
+                        secondScreen.inert = true;
+
+                        secondScreen.setAttribute(
+                            'aria-hidden',
+                            'true'
+                        );
+
+
+                        // ==================================
+                        // MAIN SCROLL TIMELINE
+                        // ==================================
+
+                        const timeline = gsap.timeline({
+
+                            defaults: {
+
+                                ease: 'none'
+
+                            },
 
                             scrollTrigger: {
 
-                                trigger: firstDigit,
+                                trigger: stage,
 
-                                start: 'top 90%',
+                                start: 'top top',
 
-                                end: 'bottom 40%',
+                                end: function () {
+
+                                    return '+=' + (
+
+                                        window.innerHeight *
+                                        settings.scrollDistance
+
+                                    );
+
+                                },
+
+                                pin: true,
+
+                                pinSpacing: true,
 
                                 scrub: settings.scrub,
 
-                                invalidateOnRefresh: true
+                                anticipatePin: 1,
+
+                                invalidateOnRefresh: true,
+
+                                markers: false
 
                             }
 
                         });
 
-                        mobileTimeline.fromTo(
 
-                            firstDigit,
+                        // ==================================
+                        // STEP 01 - IMAGE REVEAL
+                        // ==================================
 
-                            {
-                                yPercent: 110,
-                                autoAlpha: 0
-                            },
+                        timeline.to(
 
-                            {
-                                yPercent: 0,
-                                autoAlpha: 1,
-                                duration: 1,
-                                ease: 'none'
-                            },
-
-                            0
-
-                        );
-
-                        mobileTimeline.fromTo(
-
-                            secondDigit,
+                            imageWrapper,
 
                             {
-                                yPercent: -110,
-                                autoAlpha: 0
-                            },
 
-                            {
-                                yPercent: 0,
-                                autoAlpha: 1,
-                                duration: 1,
-                                ease: 'none'
-                            },
+                                clipPath: 'inset(0% 0% 0% 0%)',
 
-                            0
+                                duration: settings.imageDuration,
 
-                        );
+                                ease: 'power2.inOut'
 
-                        mobileTimeline.fromTo(
-
-                            plus,
-
-                            {
-                                autoAlpha: 0,
-                                scale: 0.7
-                            },
-
-                            {
-                                autoAlpha: 1,
-                                scale: 1,
-                                duration: 0.4
                             }
 
                         );
 
-                        return;
+                        timeline.to(
 
-                    }
+                            image,
 
+                            {
 
-                    // ==================================
-                    // CREATE SINGLE PINNED SCREEN
-                    // ==================================
+                                scale: 1,
 
-                    gsap.set(stage, {
+                                duration: settings.imageDuration,
 
-                        height: viewportHeight,
-
-                        overflow: 'hidden'
-
-                    });
-
-
-                    gsap.set(
-
-                        [firstScreen, secondScreen],
-
-                        {
-
-                            position: 'absolute',
-
-                            top: 0,
-
-                            left: 0,
-
-                            width: '100%',
-
-                            height: '100%',
-
-                            minHeight: 0
-
-                        }
-
-                    );
-
-
-                    // ==================================
-                    // INITIAL STATES
-                    // ==================================
-
-                    gsap.set(firstScreen, {
-
-                        autoAlpha: 1,
-
-                        zIndex: 2
-
-                    });
-
-                    gsap.set(secondScreen, {
-
-                        autoAlpha: 0,
-
-                        zIndex: 3
-
-                    });
-
-
-                    // Image hidden initially
-
-                    gsap.set(imageWrapper, {
-
-                        clipPath: 'inset(100% 0% 0% 0%)'
-
-                    });
-
-                    gsap.set(image, {
-
-                        scale: 1.06
-
-                    });
-
-
-                    // First digit comes from bottom
-
-                    gsap.set(firstDigit, {
-
-                        yPercent: 110,
-
-                        autoAlpha: 0
-
-                    });
-
-
-                    // Second digit comes from top
-
-                    gsap.set(secondDigit, {
-
-                        yPercent: -110,
-
-                        autoAlpha: 0
-
-                    });
-
-
-                    // Plus symbol
-
-                    gsap.set(plus, {
-
-                        autoAlpha: 0,
-
-                        scale: 0.7
-
-                    });
-
-
-                    // Remaining journey content
-
-                    gsap.set(
-
-                        [label, experience, description],
-
-                        {
-
-                            autoAlpha: 0,
-
-                            y: 30
-
-                        }
-
-                    );
-
-
-                    // Leadership content hidden
-
-                    gsap.set(leadershipItems, {
-
-                        autoAlpha: 0,
-
-                        y: 40
-
-                    });
-
-
-                    // Accessibility
-
-                    secondScreen.inert = true;
-
-                    secondScreen.setAttribute(
-                        'aria-hidden',
-                        'true'
-                    );
-
-
-                    // ==================================
-                    // MAIN SCROLL TIMELINE
-                    // ==================================
-
-                    const timeline = gsap.timeline({
-
-                        defaults: {
-
-                            ease: 'none'
-
-                        },
-
-                        scrollTrigger: {
-
-                            trigger: stage,
-
-                            start: 'top top',
-
-                            end: function () {
-
-                                return '+=' + (
-
-                                    window.innerHeight *
-                                    settings.scrollDistance
-
-                                );
+                                ease: 'power2.out'
 
                             },
 
-                            pin: true,
+                            '<'
 
-                            pinSpacing: true,
-
-                            scrub: settings.scrub,
-
-                            anticipatePin: 1,
-
-                            invalidateOnRefresh: true,
-
-                            markers: false
-
-                        }
-
-                    });
+                        );
 
 
-                    // ==================================
-                    // STEP 01 - IMAGE REVEAL
-                    // ==================================
+                        // ==================================
+                        // STEP 02 - OUR JOURNEY LABEL
+                        // ==================================
 
-                    timeline.to(
+                        timeline.to(label, {
 
-                        imageWrapper,
+                            autoAlpha: 1,
 
-                        {
+                            y: 0,
 
-                            clipPath: 'inset(0% 0% 0% 0%)',
+                            duration: 0.3
 
-                            duration: settings.imageDuration,
+                        });
 
-                            ease: 'power2.inOut'
 
-                        }
+                        // ==================================
+                        // STEP 03 - OPPOSITE DIGIT REVEAL
+                        // ==================================
 
-                    );
+                        timeline.addLabel('digits-reveal');
 
-                    timeline.to(
 
-                        image,
+                        // First 2: bottom to top
 
-                        {
+                        timeline.to(
+
+                            firstDigit,
+
+                            {
+
+                                yPercent: 0,
+
+                                autoAlpha: 1,
+
+                                duration: settings.digitDuration,
+
+                                ease: 'power3.out'
+
+                            },
+
+                            'digits-reveal'
+
+                        );
+
+
+                        // Second 2: top to bottom
+
+                        timeline.to(
+
+                            secondDigit,
+
+                            {
+
+                                yPercent: 0,
+
+                                autoAlpha: 1,
+
+                                duration: settings.digitDuration,
+
+                                ease: 'power3.out'
+
+                            },
+
+                            'digits-reveal'
+
+                        );
+
+
+                        // ==================================
+                        // STEP 04 - PLUS SYMBOL
+                        // ==================================
+
+                        timeline.to(plus, {
+
+                            autoAlpha: 1,
 
                             scale: 1,
 
-                            duration: settings.imageDuration,
+                            duration: 0.4,
 
                             ease: 'power2.out'
 
-                        },
-
-                        '<'
-
-                    );
+                        });
 
 
-                    // ==================================
-                    // STEP 02 - OUR JOURNEY LABEL
-                    // ==================================
+                        // ==================================
+                        // STEP 05 - EXPERIENCE HEADING
+                        // ==================================
 
-                    timeline.to(label, {
-
-                        autoAlpha: 1,
-
-                        y: 0,
-
-                        duration: 0.3
-
-                    });
-
-
-                    // ==================================
-                    // STEP 03 - OPPOSITE DIGIT REVEAL
-                    // ==================================
-
-                    timeline.addLabel('digits-reveal');
-
-
-                    // First 2: bottom to top
-
-                    timeline.to(
-
-                        firstDigit,
-
-                        {
-
-                            yPercent: 0,
+                        timeline.to(experience, {
 
                             autoAlpha: 1,
 
-                            duration: settings.digitDuration,
+                            y: 0,
 
-                            ease: 'power3.out'
+                            duration: 0.45,
 
-                        },
+                            ease: 'power2.out'
 
-                        'digits-reveal'
-
-                    );
+                        });
 
 
-                    // Second 2: top to bottom
+                        // ==================================
+                        // STEP 06 - DESCRIPTION
+                        // ==================================
 
-                    timeline.to(
-
-                        secondDigit,
-
-                        {
-
-                            yPercent: 0,
+                        timeline.to(description, {
 
                             autoAlpha: 1,
 
-                            duration: settings.digitDuration,
+                            y: 0,
 
-                            ease: 'power3.out'
+                            duration: 0.4
 
-                        },
+                        });
 
-                        'digits-reveal'
 
-                    );
+                        // Hold first screen
 
+                        timeline.to({}, {
 
-                    // ==================================
-                    // STEP 04 - PLUS SYMBOL
-                    // ==================================
+                            duration: settings.firstScreenHold
 
-                    timeline.to(plus, {
+                        });
 
-                        autoAlpha: 1,
 
-                        scale: 1,
+                        // ==================================
+                        // STEP 07 - REMOVE FIRST SCREEN
+                        // ==================================
 
-                        duration: 0.4,
+                        timeline.addLabel('journey-exit');
 
-                        ease: 'power2.out'
 
-                    });
+                        // Image disappears towards the top
 
+                        timeline.to(
 
-                    // ==================================
-                    // STEP 05 - EXPERIENCE HEADING
-                    // ==================================
+                            imageWrapper,
 
-                    timeline.to(experience, {
+                            {
 
-                        autoAlpha: 1,
+                                clipPath: 'inset(0% 0% 100% 0%)',
 
-                        y: 0,
+                                duration: settings.transitionDuration,
 
-                        duration: 0.45,
+                                ease: 'power2.inOut'
 
-                        ease: 'power2.out'
+                            },
 
-                    });
-
-
-                    // ==================================
-                    // STEP 06 - DESCRIPTION
-                    // ==================================
-
-                    timeline.to(description, {
-
-                        autoAlpha: 1,
-
-                        y: 0,
-
-                        duration: 0.4
-
-                    });
-
-
-                    // Hold first screen
-
-                    timeline.to({}, {
-
-                        duration: settings.firstScreenHold
-
-                    });
-
-
-                    // ==================================
-                    // STEP 07 - REMOVE FIRST SCREEN
-                    // ==================================
-
-                    timeline.addLabel('journey-exit');
-
-
-                    // Image disappears towards the top
-
-                    timeline.to(
-
-                        imageWrapper,
-
-                        {
-
-                            clipPath: 'inset(0% 0% 100% 0%)',
-
-                            duration: settings.transitionDuration,
-
-                            ease: 'power2.inOut'
-
-                        },
-
-                        'journey-exit'
-
-                    );
-
-
-                    // Right side content disappears
-
-                    timeline.to(
-
-                        journeyContent,
-
-                        {
-
-                            autoAlpha: 0,
-
-                            y: -45,
-
-                            duration: settings.transitionDuration,
-
-                            ease: 'power2.inOut'
-
-                        },
-
-                        'journey-exit'
-
-                    );
-
-
-                    // Hide complete first screen
-
-                    timeline.set(firstScreen, {
-
-                        autoAlpha: 0
-
-                    });
-
-
-                    // ==================================
-                    // STEP 08 - SHOW LEADERSHIP SCREEN
-                    // ==================================
-
-                    timeline.addLabel('leadership-start');
-
-                    timeline.set(secondScreen, {
-
-                        autoAlpha: 1
-
-                    });
-
-
-                    // ==================================
-                    // STEP 09 - LEADERSHIP CONTENT REVEAL
-                    // ==================================
-
-                    timeline.to(leadershipItems, {
-
-                        autoAlpha: 1,
-
-                        y: 0,
-
-                        duration: settings.leadershipDuration,
-
-                        stagger: settings.leadershipStagger,
-
-                        ease: 'power2.out'
-
-                    });
-
-
-                    // Hold complete leadership content
-
-                    timeline.to({}, {
-
-                        duration: settings.lastScreenHold
-
-                    });
-
-
-                    // ==================================
-                    // ACTIVE SCREEN MANAGEMENT
-                    // ==================================
-
-                    function updateActiveScreen() {
-
-                        const leadershipActive =
-
-                            timeline.time() >=
-                            timeline.labels['leadership-start'];
-
-
-                        firstScreen.inert = leadershipActive;
-
-                        secondScreen.inert = !leadershipActive;
-
-
-                        firstScreen.setAttribute(
-
-                            'aria-hidden',
-
-                            String(leadershipActive)
+                            'journey-exit'
 
                         );
 
 
-                        secondScreen.setAttribute(
+                        // Right side content disappears
 
-                            'aria-hidden',
+                        timeline.to(
 
-                            String(!leadershipActive)
+                            journeyContent,
+
+                            {
+
+                                autoAlpha: 0,
+
+                                y: -45,
+
+                                duration: settings.transitionDuration,
+
+                                ease: 'power2.inOut'
+
+                            },
+
+                            'journey-exit'
 
                         );
+
+
+                        // Hide complete first screen
+
+                        timeline.set(firstScreen, {
+
+                            autoAlpha: 0
+
+                        });
+
+
+                        // ==================================
+                        // STEP 08 - SHOW LEADERSHIP SCREEN
+                        // ==================================
+
+                        timeline.addLabel('leadership-start');
+
+                        timeline.set(secondScreen, {
+
+                            autoAlpha: 1
+
+                        });
+
+
+                        // ==================================
+                        // STEP 09 - LEADERSHIP CONTENT REVEAL
+                        // ==================================
+
+                        timeline.to(leadershipItems, {
+
+                            autoAlpha: 1,
+
+                            y: 0,
+
+                            duration: settings.leadershipDuration,
+
+                            stagger: settings.leadershipStagger,
+
+                            ease: 'power2.out'
+
+                        });
+
+
+                        // Hold complete leadership content
+
+                        timeline.to({}, {
+
+                            duration: settings.lastScreenHold
+
+                        });
+
+
+                        // ==================================
+                        // ACTIVE SCREEN MANAGEMENT
+                        // ==================================
+
+                        function updateActiveScreen() {
+
+                            const leadershipActive =
+
+                                timeline.time() >=
+                                timeline.labels['leadership-start'];
+
+
+                            firstScreen.inert = leadershipActive;
+
+                            secondScreen.inert = !leadershipActive;
+
+
+                            firstScreen.setAttribute(
+
+                                'aria-hidden',
+
+                                String(leadershipActive)
+
+                            );
+
+
+                            secondScreen.setAttribute(
+
+                                'aria-hidden',
+
+                                String(!leadershipActive)
+
+                            );
+
+                        }
+
+
+                        timeline.eventCallback(
+
+                            'onUpdate',
+
+                            updateActiveScreen
+
+                        );
+
+
+                        updateActiveScreen();
+
+
+                        // ==================================
+                        // CLEANUP
+                        // ==================================
+
+                        return function () {
+
+                            firstScreen.inert = false;
+
+                            secondScreen.inert = false;
+
+                            firstScreen.removeAttribute('aria-hidden');
+
+                            secondScreen.removeAttribute('aria-hidden');
+
+                        };
 
                     }
 
-
-                    timeline.eventCallback(
-
-                        'onUpdate',
-
-                        updateActiveScreen
-
-                    );
-
-
-                    updateActiveScreen();
-
-
-                    // ==================================
-                    // CLEANUP
-                    // ==================================
-
-                    return function () {
-
-                        firstScreen.inert = false;
-
-                        secondScreen.inert = false;
-
-                        firstScreen.removeAttribute('aria-hidden');
-
-                        secondScreen.removeAttribute('aria-hidden');
-
-                    };
-
-                }
-
-            );
+                );
 
 
             // Rebuild layout when viewport size changes
@@ -3169,7 +3183,7 @@
 
                         Math.abs(
                             previousHeight - window.innerHeight
-                        ) > 100;
+                        ) > 40;
 
 
                     if (!widthChanged && !heightChanged) return;
@@ -3232,5 +3246,29 @@
     })();
 
     //  OUR JOURNEY & LEADERSHIP ANIMATION END
+
+    // GLOBAL SCROLLTRIGGER REFRESH ON VIEWPORT RESIZE
+    (function () {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+
+        let globalResizeTimer;
+        let lastW = window.innerWidth;
+        let lastH = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            clearTimeout(globalResizeTimer);
+            globalResizeTimer = setTimeout(() => {
+                const wChanged = lastW !== window.innerWidth;
+                const hChanged = Math.abs(lastH - window.innerHeight) > 40;
+                if (!wChanged && !hChanged) return;
+
+                lastW = window.innerWidth;
+                lastH = window.innerHeight;
+
+                gsap.matchMediaRefresh();
+                ScrollTrigger.refresh();
+            }, 180);
+        }, { passive: true });
+    })();
 
 })();

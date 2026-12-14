@@ -144,6 +144,11 @@
         }
 
         window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                setMobileMenu(false);
+            }
+        }, { passive: true });
         updateNavbarOnScroll();
     }
 
