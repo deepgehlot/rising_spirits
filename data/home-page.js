@@ -1312,7 +1312,7 @@
 
                     speed: 35,
 
-                    link: "./wine-tasting-events.html",
+                    link: "./our-work.html",
 
                     images: [
 
@@ -1348,7 +1348,7 @@
 
                     speed: 40,
 
-                    link: "./brand-promotion-events.html",
+                    link: "./our-work.html",
 
                     images: [
 
@@ -1384,7 +1384,7 @@
 
                     speed: 35,
 
-                    link: "./hospitality-experiences.html",
+                    link: "./our-work.html",
 
                     images: [
 

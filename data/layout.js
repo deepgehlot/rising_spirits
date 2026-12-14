@@ -1,8 +1,11 @@
 (function () {
     const path = window.location.pathname.toLowerCase();
     const isAboutPage = path.endsWith('/about-us.html') || path.endsWith('about-us.html');
+    const isPartnersPage = path.endsWith('/our-partners.html') || path.endsWith('our-partners.html');
+    const isWhatWeDoPage = path.endsWith('/what-we-do.html') || path.endsWith('what-we-do.html');
+    const isWorkPage = path.endsWith('/our-work.html') || path.endsWith('our-work.html');
     const isContactPage = path.endsWith('/contact-us.html') || path.endsWith('contact-us.html');
-    const isHomePage = !isAboutPage && !isContactPage;
+    const isHomePage = !isAboutPage && !isPartnersPage && !isWhatWeDoPage && !isWorkPage && !isContactPage;
 
     const homePrefix = isHomePage ? '' : './index.html';
 
@@ -36,7 +39,7 @@
                         aria-label="Left Navigation">
                         <a href="${homePrefix}#home" class="${isHomePage ? activeDesktop : defaultDesktop}">Home</a>
                         <a href="./about-us.html" class="${isAboutPage ? activeDesktop : defaultDesktop}">About Us</a>
-                        <a href="${homePrefix}#our-partners" class="${defaultDesktop}">Our Partners</a>
+                        <a href="./our-partners.html" class="${isPartnersPage ? activeDesktop : defaultDesktop}">Our Partners</a>
                     </nav>
 
                     <!-- Center Logo -->
@@ -48,8 +51,8 @@
                     <!-- Right Navigation -->
                     <nav class="hidden lg:flex items-center justify-start gap-[clamp(14px,2vw,40px)] text-[15px] font-normal leading-none ${navTextClass}"
                         aria-label="Right Navigation">
-                        <a href="${homePrefix}#what-we-do" class="${defaultDesktop}">What We Do</a>
-                        <a href="${homePrefix}#our-work" class="${defaultDesktop}">Our Work</a>
+                        <a href="./what-we-do.html" class="${isWhatWeDoPage ? activeDesktop : defaultDesktop}">What We Do</a>
+                        <a href="./our-work.html" class="${isWorkPage ? activeDesktop : defaultDesktop}">Our Work</a>
                         <a href="./contact-us.html" class="${isContactPage ? activeDesktop : defaultDesktop}">Contact</a>
                     </nav>
 
@@ -76,9 +79,9 @@
                     aria-label="Mobile Navigation">
                     <a href="${homePrefix}#home" class="${isHomePage ? activeMobile : defaultMobile}">Home</a>
                     <a href="./about-us.html" class="${isAboutPage ? activeMobile : defaultMobile}">About Us</a>
-                    <a href="${homePrefix}#our-partners" class="${defaultMobile}">Our Partners</a>
-                    <a href="${homePrefix}#what-we-do" class="${defaultMobile}">What We Do</a>
-                    <a href="${homePrefix}#our-work" class="${defaultMobile}">Our Work</a>
+                    <a href="./our-partners.html" class="${isPartnersPage ? activeMobile : defaultMobile}">Our Partners</a>
+                    <a href="./what-we-do.html" class="${isWhatWeDoPage ? activeMobile : defaultMobile}">What We Do</a>
+                    <a href="./our-work.html" class="${isWorkPage ? activeMobile : defaultMobile}">Our Work</a>
                     <a href="./contact-us.html" class="${isContactPage ? activeMobile : defaultMobile}">Contact</a>
                 </nav>
             </div>
@@ -184,8 +187,8 @@
                         <ul class="flex flex-col gap-[8px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
                             <li><a href="${homePrefix}#home" class="hover:text-[#C6A15B] transition-colors">Home</a></li>
                             <li><a href="./about-us.html" class="hover:text-[#C6A15B] transition-colors">About Us</a></li>
-                            <li><a href="${homePrefix}#our-partners" class="hover:text-[#C6A15B] transition-colors">Our Partners</a></li>
-                            <li><a href="${homePrefix}#what-we-do" class="hover:text-[#C6A15B] transition-colors">What We Do</a></li>
+                            <li><a href="./our-partners.html" class="hover:text-[#C6A15B] transition-colors">Our Partners</a></li>
+                            <li><a href="./what-we-do.html" class="hover:text-[#C6A15B] transition-colors">What We Do</a></li>
                             <li><a href="./contact-us.html" class="hover:text-[#C6A15B] transition-colors">Contact</a></li>
                         </ul>
                     </div>

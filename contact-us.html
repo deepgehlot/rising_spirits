@@ -29,14 +29,22 @@
 
     <main>
         <!-- CONTACT US SECTION hero section  -->
-        <section id="about-hero" class="relative w-full min-h-[100svh] bg-[#F5F1E8] flex items-center
+        <section id=" about-hero" class="relative w-full min-h-0 lg:min-h-[100svh] bg-[#F5F1E8] flex items-center
                         pt-[88px] sm:pt-[100px] md:pt-[110px] lg:pt-[120px] xl:pt-[130px] 2xl:pt-[180px]
                         pb-[48px] sm:pb-[56px] md:pb-[64px] lg:pb-[72px] xl:pb-[84px] 2xl:pb-[96px]">
             <div class="w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]">
                 <div
                     class="grid grid-cols-1 lg:grid-cols-12 items-center gap-[28px] sm:gap-[36px] md:gap-[44px] lg:gap-[48px] xl:gap-[60px] 2xl:gap-[72px]">
 
-                    <!-- Left Column: Heading (visible on load) + Description (reveals on scroll) -->
+                    <!-- Left Column: Editorial Image -->
+                    <div class="lg:col-span-5 w-full">
+                        <div class="w-full overflow-hidden bg-[#17392D]/5">
+                            <img src="./assets/contact-us-banner.jpg" alt="Rising Spirits — Contact Us" class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh]
+                                object-cover object-top">
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Heading -->
                     <div class="lg:col-span-7 flex flex-col justify-center">
                         <h1 class="font-['Utopia_Std',Georgia,serif]
                             text-[40px] sm:text-[56px] md:text-[72px]
@@ -50,14 +58,6 @@
                         </h1>
                     </div>
 
-                    <!-- Right Column: Editorial Image -->
-                    <div class="lg:col-span-5 w-full">
-                        <div class="w-full overflow-hidden bg-[#17392D]/5">
-                            <img src="./assets/our-leadership.jpg" alt="Rising Spirits — About Us" class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh]
-                                object-cover object-top">
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
@@ -65,11 +65,11 @@
 
         <!-- CONTACT SECTION START -->
 
-        <section id="contact-section" class="relative w-full min-h-[100svh]
+        <section id=" contact-section" class="relative w-full min-h-0 lg:min-h-[100svh]
            flex items-center
            bg-[#F5F1E8]
            py-[40px] md:py-[45px] lg:py-[30px]
-           font-['DM_Sans',Arial,sans-serif]">
+            font-['Utopia_Std',Georgia,serif]">
 
             <div class="w-[90%] md:w-[85%]
                 lg:w-[80%] xl:w-[76%]
@@ -162,7 +162,7 @@
                 <!-- GOOGLE MAP -->
 
                 <div class="relative w-full
-                    h-[250px] sm:h-[280px]
+                    h-[clamp(220px,45vw,280px)]
                     lg:h-[34svh]
                     lg:min-h-[200px]
                     lg:max-h-[360px]
@@ -240,6 +240,43 @@
                             Get Directions
 
                         </a>
+
+                        <!-- Social Icons -->
+
+                        <div class="flex items-center gap-[12px] mt-[18px] pointer-events-auto">
+
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                                aria-label="Instagram"
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#E7E8DF] border border-[#17392D] text-[#17392D] hover:bg-[#17392D] hover:text-[#C6A15B] transition-colors duration-300">
+                                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                            </a>
+
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#E7E8DF] border border-[#17392D] text-[#17392D] hover:bg-[#17392D] hover:text-[#C6A15B] transition-colors duration-300">
+                                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                                    <path stroke-linecap="round" d="M8 11v5M8 8v.5M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3" />
+                                </svg>
+                            </a>
+
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                                aria-label="Facebook"
+                                class="w-[40px] h-[40px] flex items-center justify-center bg-[#E7E8DF] border border-[#17392D] text-[#17392D] hover:bg-[#17392D] hover:text-[#C6A15B] transition-colors duration-300">
+                                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z" />
+                                </svg>
+                            </a>
+
+                        </div>
 
                     </div>
 
@@ -378,18 +415,20 @@
 
                             <div class="flex justify-end">
 
-                                <button type="submit" class="inline-flex
-                                   items-center justify-center
-                                   border-[1.5px] border-[#17392D]
-                                   bg-transparent
-                                   text-[#17392D]
-                                   font-['Utopia_Std',Georgia,serif]
-                                   text-[16px]
-                                   px-[32px] py-[10px]
-                                   cursor-pointer
-                                   transition-colors duration-300
-                                    hover:bg-[#17392d]
-                           hover:text-[#c6a15b]">
+                                <button type="submit" class="group inline-flex
+                           items-center justify-center
+                           gap-[12px]
+                           mt-[20px]
+                           px-[28px] py-[12px]
+                           bg-[#E7E8DF]
+                           border border-[#17392D]
+                           text-[#17392D]
+                           font-['Utopia_Std',Georgia,serif]
+                           text-[14px] xl:text-[16px]
+                           transition-colors duration-600
+                           hover:bg-[#17392d]
+                           hover:text-[#c6a15b]
+                           pointer-events-auto">
 
                                     Submit
 

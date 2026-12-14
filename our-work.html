@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[80px] motion-reduce:scroll-auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work — Rising Spirits</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Utopia Std';
+            src: url('./assets/fonts/UtopiaStd-Regular.woff2') format('woff2'),
+                url('./assets/fonts/UtopiaStd-Regular.woff') format('woff'),
+                url('./assets/fonts/UtopiaStd-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+
+<body class="m-0 font-['Utopia_Std',Georgia,serif] font-normal bg-[#F5F1E8] text-[#242824] antialiased">
+
+    <!-- SHARED HEADER -->
+    <div id="site-header" data-nav-theme="light"></div>
+
+    <main>
+        <!-- OUR WORK HERO SECTION -->
+        <section id=" our-work-page" class="relative w-full min-h-0 lg:min-h-[100svh] bg-[#F5F1E8] flex items-center
+                        pt-[88px] sm:pt-[100px] md:pt-[110px] lg:pt-[120px] xl:pt-[130px] 2xl:pt-[180px]
+                        pb-[48px] sm:pb-[56px] md:pb-[64px] lg:pb-[72px] xl:pb-[84px] 2xl:pb-[96px]">
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 items-center gap-[28px] sm:gap-[36px] md:gap-[44px] lg:gap-[48px] xl:gap-[60px] 2xl:gap-[72px]">
+
+                    <!-- Left Column: Heading -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <h1 class="font-['Utopia_Std',Georgia,serif]
+                            text-[40px] sm:text-[56px] md:text-[72px]
+                            lg:text-[76px] xl:text-[96px] 2xl:text-[120px]
+                            whitespace-nowrap
+                            font-normal text-[#17392D] leading-[1.02]
+                                tracking-[-0.03em] pt-[12px] sm:pt-[24px] md:pt-[40px] lg:pt-[80px] xl:pt-[140px]
+                                2xl:pt-[220px]
+                                ps-0 sm:ps-[8px] lg:ps-[16px] xl:ps-[20px] 2xl:ps-[23px]">
+                            Our Work
+                        </h1>
+                    </div>
+
+                    <!-- Right Column: Editorial Image -->
+                    <div class="lg:col-span-5 w-full">
+                        <div class="w-full overflow-hidden bg-[#17392D]/5">
+                            <img src="./assets/contact-us-banner.jpg" alt="Rising Spirits — Our Work" class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh]
+                                object-cover object-top">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK VENUES SLIDER SECTIONS (Rendered from JS) -->
+        <section id="work-venues-container"
+            class="relative w-full bg-[#F5F1E8] flex flex-col mt-[clamp(24px,4vw,50px)]" aria-label="Our Work Showcase">
+        </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <div id="site-footer"></div>
+
+    <script src="./data/layout.js"></script>
+    <script>
+        (function () {
+            const workVenues = [
+                {
+                    title: 'Baradari & Sarvatto',
+                    subtitle: 'Jaipur · 12 August 2026',
+                    description: 'An evening of fine wine tastings, curated pours, and hospitality engagement at Baradari & Sarvatto in Jaipur.',
+                    direction: 'left',
+                    images: [
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0015.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0016.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0017.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0018.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0019.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0020.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0021.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0022.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0023.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0024.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0025.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0026.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0027.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0028.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0029.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0030.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0031.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0032.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0033.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0034.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0035.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0036.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0037.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0038.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0039.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0040.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0041.jpg',
+                        './assets/img/Baradari and Sarvatto Jaipur 12Aug2026/IMG-20260812-WA0042.jpg'
+                    ]
+                },
+                {
+                    title: 'Jaipur Marriott',
+                    subtitle: 'Jaipur · Hospitality Showcase',
+                    description: 'Staff training, brand presentation, and curated beverage experiences crafted for guests at Jaipur Marriott.',
+                    direction: 'right',
+                    images: [
+                        './assets/img/Jaipur Marriott/IMG-20260907-WA0006.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0007.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0010.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0011.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0012.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0015.jpg',
+                        './assets/img/Jaipur Marriott/IMG-20260910-WA0018.jpg',
+                        './assets/img/Jaipur Marriott/IMG_20260907_133526.jpg'
+                    ]
+                },
+                {
+                    title: 'Raj Mahal Palace',
+                    subtitle: 'Wine Training · 24 August 2026',
+                    description: 'Dedicated wine education, tasting notes, and service refinement session with the hospitality team at Raj Mahal Palace.',
+                    direction: 'left',
+                    images: [
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 13.50.24.jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.13.52.jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.31.jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.32 (1).jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.32 (2).jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.32.jpeg',
+                        './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.33.jpeg'
+                    ]
+                },
+                {
+                    title: 'Samode Haveli',
+                    subtitle: 'Heritage Property · Jaipur',
+                    description: 'Celebrating heritage hospitality with distinguished wine and spirit showcases in the timeless setting of Samode Haveli.',
+                    direction: 'right',
+                    images: [
+                        './assets/img/Samode Haveli/IMG-20261001-WA0003.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0005.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0008.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0009.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0011.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0014.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0019(1).jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0019.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0027.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0030.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0045.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0048.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0051.jpg',
+                        './assets/img/Samode Haveli/IMG-20261001-WA0052.jpg',
+                        './assets/img/Samode Haveli/IMG-20261002-WA0003.jpg'
+                    ]
+                },
+                {
+                    title: 'The Leela Palace Jaipur',
+                    subtitle: 'Luxury Hospitality · Jaipur',
+                    description: 'Presenting premier partner labels and bespoke tasting experiences for discerning guests at The Leela Palace Jaipur.',
+                    direction: 'left',
+                    images: [
+                        './assets/img/The Leela Palace Jaipur/IMG-20260910-WA0033.jpg',
+                        './assets/img/The Leela Palace Jaipur/IMG-20260910-WA0035.jpg',
+                        './assets/img/The Leela Palace Jaipur/IMG-20260910-WA0037.jpg',
+                        './assets/img/The Leela Palace Jaipur/IMG-20260910-WA0039.jpg'
+                    ]
+                }
+            ];
+
+            const container = document.getElementById('work-venues-container');
+            if (!container) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const sliderControllers = [];
+
+            // Lightbox Popup Modal (Image Zoom + Close + Left/Right Arrows)
+            const lightbox = document.createElement('div');
+            lightbox.id = 'work-lightbox';
+            lightbox.className = 'fixed inset-0 z-[100] hidden items-center justify-center bg-[#17392D]/92 backdrop-blur-sm p-[16px] sm:p-[32px]';
+            lightbox.setAttribute('role', 'dialog');
+            lightbox.setAttribute('aria-modal', 'true');
+            lightbox.setAttribute('aria-label', 'Image Preview');
+            lightbox.innerHTML = `
+                <button type="button" id="lightbox-close"
+                    class="absolute top-[16px] right-[16px] sm:top-[24px] sm:right-[24px] z-20 w-[44px] h-[44px] rounded-full bg-[#F5F1E8]/15 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] flex items-center justify-center cursor-pointer transition-colors"
+                    aria-label="Close Preview">
+                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <button type="button" id="lightbox-prev"
+                    class="absolute left-[12px] sm:left-[28px] top-1/2 -translate-y-1/2 z-20 w-[44px] h-[44px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#F5F1E8]/15 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] flex items-center justify-center cursor-pointer transition-colors"
+                    aria-label="Previous Image">
+                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+
+                <div class="relative z-10 flex flex-col items-center justify-center max-w-[90vw] max-h-[85svh]">
+                    <img id="lightbox-img" src="" alt=""
+                        class="max-w-full max-h-[80svh] object-contain rounded-[8px] border border-[#C6A15B]/35 shadow-2xl">
+                </div>
+
+                <button type="button" id="lightbox-next"
+                    class="absolute right-[12px] sm:right-[28px] top-1/2 -translate-y-1/2 z-20 w-[44px] h-[44px] sm:w-[52px] sm:h-[52px] rounded-full bg-[#F5F1E8]/15 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] flex items-center justify-center cursor-pointer transition-colors"
+                    aria-label="Next Image">
+                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            `;
+            document.body.appendChild(lightbox);
+
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+
+            let activeGallery = [];
+            let activeGalleryTitle = '';
+            let activeGalleryIndex = 0;
+            let isLightboxOpen = false;
+
+            function renderLightboxImage() {
+                if (!activeGallery.length) return;
+                const src = activeGallery[activeGalleryIndex];
+                lightboxImg.src = encodeURI(src);
+                lightboxImg.alt = `${activeGalleryTitle} photo ${activeGalleryIndex + 1}`;
+            }
+
+            function openLightbox(images, title, index) {
+                activeGallery = images;
+                activeGalleryTitle = title;
+                activeGalleryIndex = ((index % images.length) + images.length) % images.length;
+                isLightboxOpen = true;
+                renderLightboxImage();
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                isLightboxOpen = false;
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            function stepLightbox(delta) {
+                if (!activeGallery.length) return;
+                activeGalleryIndex = (activeGalleryIndex + delta + activeGallery.length) % activeGallery.length;
+                renderLightboxImage();
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                stepLightbox(-1);
+            });
+            lightboxNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                stepLightbox(1);
+            });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (!isLightboxOpen) return;
+                if (e.key === 'Escape') closeLightbox();
+                else if (e.key === 'ArrowLeft') stepLightbox(-1);
+                else if (e.key === 'ArrowRight') stepLightbox(1);
+            });
+
+            function createCard(src, altText, isDark, onClick) {
+                const card = document.createElement('div');
+                const cardThemeClass = isDark
+                    ? 'border-[#C6A15B]/35 bg-[#17392D]'
+                    : 'border-[#C6A15B]/25 bg-[#FAF7F0]';
+                card.className = `work-slider-card shrink-0 overflow-hidden rounded-[8px] border ${cardThemeClass} cursor-pointer`;
+
+                const img = document.createElement('img');
+                img.src = encodeURI(src);
+                img.alt = altText;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.className = 'block w-full aspect-[4/3] object-cover object-center transition-transform duration-500 ease-out hover:scale-105';
+
+                card.addEventListener('click', onClick);
+                card.appendChild(img);
+                return card;
+            }
+
+            workVenues.forEach((venue, idx) => {
+                const isDark = idx === 1 || idx === 3;
+                const sectionEl = document.createElement('article');
+                sectionEl.className = isDark
+                    ? 'w-full bg-[#17392D] py-[56px] sm:py-[72px] lg:py-[96px]'
+                    : 'w-full bg-[#F5F1E8] py-[48px] sm:py-[64px] lg:py-[80px]';
+
+                // Left-aligned Heading & Small Description
+                const headerWrapper = document.createElement('div');
+                headerWrapper.className = 'w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)] mb-[clamp(20px,3vw,36px)]';
+
+                const headingColor = isDark ? 'text-[#F5F1E8]' : 'text-[#17392D]';
+                const descColor = isDark ? 'text-[#F5F1E8]/80' : 'text-[#626960]';
+
+                headerWrapper.innerHTML = `
+                    <div class="max-w-[760px]">
+                        <h2 class="font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(30px,4.2vw,64px)] leading-[1.08] tracking-[-0.03em] ${headingColor}">
+                            ${venue.title}
+                        </h2>
+                        <p class="mt-[10px] sm:mt-[12px] text-[clamp(14px,1.15vw,18px)] leading-[1.6] ${descColor} max-w-[560px]">
+                            ${venue.description}
+                        </p>
+                    </div>
+                `;
+
+                // Slider Viewport (shows 4 cards at once on desktop, responsive on smaller screens)
+                const sliderOuter = document.createElement('div');
+                sliderOuter.className = `w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]${idx === workVenues.length - 1 ? ' mb-[clamp(48px,8vw,130px)]' : ''}`;
+
+                const viewport = document.createElement('div');
+                viewport.className = 'relative w-full overflow-hidden';
+
+                const track = document.createElement('div');
+                track.className = 'flex items-stretch gap-[16px] sm:gap-[20px] will-change-transform';
+
+                // Ensure enough cards in a base set (>= 8 cards) so seamless loop works even for 4-image venues
+                let baseImages = venue.images.slice();
+                while (baseImages.length < 8) {
+                    baseImages = baseImages.concat(venue.images);
+                }
+
+                // Append base set twice for seamless infinite loop
+                const loopImages = baseImages.concat(baseImages);
+                loopImages.forEach((src, imgIndex) => {
+                    const originalIndex = imgIndex % venue.images.length;
+                    track.appendChild(
+                        createCard(src, `${venue.title} photo ${originalIndex + 1}`, isDark, () => {
+                            openLightbox(venue.images, venue.title, originalIndex);
+                        })
+                    );
+                });
+
+                viewport.appendChild(track);
+                sliderOuter.appendChild(viewport);
+                sectionEl.appendChild(headerWrapper);
+                sectionEl.appendChild(sliderOuter);
+                container.appendChild(sectionEl);
+
+                // Controller for responsive 4-card sizing + opposite-direction continuous scroll
+                const state = {
+                    viewport,
+                    track,
+                    direction: venue.direction,
+                    baseCount: baseImages.length,
+                    loopWidth: 0,
+                    offset: 0,
+                    paused: false,
+                    speed: 0.65 // px per frame (~39px/sec at 60fps)
+                };
+
+                function updateCardSizes() {
+                    const vw = window.innerWidth;
+                    const gap = vw >= 640 ? 20 : 16;
+                    let visibleCards = 4;
+                    if (vw < 480) visibleCards = 1.25;
+                    else if (vw < 768) visibleCards = 2;
+                    else if (vw < 1024) visibleCards = 3;
+
+                    const viewportWidth = viewport.clientWidth;
+                    if (!viewportWidth) return;
+
+                    const cardWidth = (viewportWidth - gap * (visibleCards - 1)) / visibleCards;
+                    const cards = track.children;
+                    for (let i = 0; i < cards.length; i++) {
+                        cards[i].style.width = `${cardWidth}px`;
+                    }
+
+                    state.loopWidth = (cardWidth + gap) * state.baseCount;
+                    if (state.direction === 'right' && state.offset === 0) {
+                        state.offset = -state.loopWidth;
+                    }
+                }
+
+                viewport.addEventListener('mouseenter', () => { state.paused = true; });
+                viewport.addEventListener('mouseleave', () => { state.paused = false; });
+                viewport.addEventListener('touchstart', () => { state.paused = true; }, { passive: true });
+                viewport.addEventListener('touchend', () => { state.paused = false; }, { passive: true });
+
+                updateCardSizes();
+                state.updateSizes = updateCardSizes;
+                sliderControllers.push(state);
+            });
+
+            window.addEventListener('resize', () => {
+                sliderControllers.forEach((ctrl) => ctrl.updateSizes());
+            }, { passive: true });
+
+            if (!reducedMotion) {
+                function animateSliders() {
+                    sliderControllers.forEach((ctrl) => {
+                        if (isLightboxOpen || ctrl.paused || !ctrl.loopWidth) return;
+
+                        if (ctrl.direction === 'left') {
+                            ctrl.offset -= ctrl.speed;
+                            if (ctrl.offset <= -ctrl.loopWidth) {
+                                ctrl.offset += ctrl.loopWidth;
+                            }
+                        } else {
+                            ctrl.offset += ctrl.speed;
+                            if (ctrl.offset >= 0) {
+                                ctrl.offset -= ctrl.loopWidth;
+                            }
+                        }
+
+                        ctrl.track.style.transform = `translate3d(${ctrl.offset}px, 0, 0)`;
+                    });
+
+                    requestAnimationFrame(animateSliders);
+                }
+
+                requestAnimationFrame(animateSliders);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

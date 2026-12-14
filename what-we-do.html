@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[80px] motion-reduce:scroll-auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What We Do — Rising Spirits</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'Utopia Std';
+            src: url('./assets/fonts/UtopiaStd-Regular.woff2') format('woff2'),
+                url('./assets/fonts/UtopiaStd-Regular.woff') format('woff'),
+                url('./assets/fonts/UtopiaStd-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+
+<body class="m-0 font-['Utopia_Std',Georgia,serif] font-normal bg-[#F5F1E8] text-[#242824] antialiased">
+
+    <!-- SHARED HEADER -->
+    <div id="site-header" data-nav-theme="light"></div>
+
+    <main>
+        <!-- WHAT WE DO HERO SECTION -->
+        <section id="what-we-do-hero" class="relative w-full min-h-0 lg:min-h-[100svh] bg-[#F5F1E8] flex items-center
+                        pt-[88px] sm:pt-[100px] md:pt-[110px] lg:pt-[120px] xl:pt-[130px] 2xl:pt-[180px]
+                        pb-[48px] sm:pb-[56px] md:pb-[64px] lg:pb-[72px] xl:pb-[84px] 2xl:pb-[96px]">
+            <div class="w-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)]">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 items-center gap-[28px] sm:gap-[36px] md:gap-[44px] lg:gap-[48px] xl:gap-[60px] 2xl:gap-[72px]">
+
+                    <!-- Left Column: Big Heading + Small Description -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <h1 class="font-['Utopia_Std',Georgia,serif]
+                            text-[40px] sm:text-[56px] md:text-[72px]
+                            lg:text-[76px] xl:text-[96px] 2xl:text-[120px]
+                            whitespace-nowrap
+                            font-normal text-[#17392D] leading-[1.02]
+                                tracking-[-0.03em] pt-[12px] sm:pt-[24px] md:pt-[40px] lg:pt-[80px] xl:pt-[140px]
+                                2xl:pt-[220px]
+                                ps-0 sm:ps-[8px] lg:ps-[16px] xl:ps-[20px] 2xl:ps-[23px]">
+                            What We Do
+                        </h1>
+                        <p class="mt-[20px] sm:mt-[24px] md:mt-[28px] lg:mt-[30px] xl:mt-[32px] 2xl:mt-[36px]
+                            ps-0 sm:ps-[8px] lg:ps-[16px] xl:ps-[20px] 2xl:ps-[23px]
+                            text-[16px] sm:text-[17px] md:text-[18px] lg:text-[20px] xl:text-[22px] 2xl:text-[24px]
+                            font-normal text-[#626960] leading-[1.5] max-w-[44ch]">
+                            From strategic sales and reliable distribution to brand promotion and curated tastings, we
+                            connect exceptional wines and spirits with India’s finest hospitality venues.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Editorial Image -->
+                    <div class="lg:col-span-5 w-full">
+                        <div class="w-full overflow-hidden bg-[#17392D]/5">
+                            <img src="./assets/about-event.jpg" alt="Rising Spirits — What We Do"
+                                class="w-full h-auto aspect-[4/5] max-h-[56svh] sm:max-h-[62svh] lg:max-h-[76svh] object-cover object-center">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT WE DO PINNED SCROLL SHOWCASE (LIGHT THEME) -->
+        <section id="what-we-do-showcase" class="relative w-full bg-[#F5F1E8]" aria-label="What We Do Services">
+
+            <div id="wwd-pinned-stage" class="relative w-full min-h-0 lg:h-[100svh] lg:overflow-hidden bg-[#F5F1E8]">
+
+                <div id="wwd-slides-wrapper"
+                    class="relative w-full h-full max-w-[1920px] mx-auto px-[clamp(24px,8vw,160px)] py-[clamp(40px,6svh,80px)] lg:py-0 flex flex-col gap-[clamp(48px,8vw,72px)] lg:block">
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <div id="site-footer"></div>
+
+    <script src="./data/layout.js"></script>
+    <script>
+        (function () {
+            const wwdServices = [
+                {
+                    number: '01',
+                    title: 'Sales',
+                    description: 'Connecting distinguished wines and spirits with India’s leading hotels, clubs, and luxury venues.Discover handpicked bottles, everyday favorites, and rare vintages delivered straight to your door. Browse by region, grape variety, or food pairing with clear tasting notes to find your next favorite pour.',
+                    image: './assets/hero-event.jpg',
+                    alt: 'Rising Spirits — Sales'
+                },
+                {
+                    number: '02',
+                    title: 'Distribution',
+                    description: 'Reliable, timely delivery and strong hospitality relationships that bring partner brands to the right tables.We connect acclaimed wineries with restaurants, hotels, and retail shops through reliable logistics and local market expertise. From temperature-controlled storage to smooth regulatory compliance and on-time delivery, we make bringing great bottles to market effortless. ',
+                    image: './assets/img/Samode Haveli/IMG-20261001-WA0003.jpg',
+                    alt: 'Rising Spirits — Distribution'
+                },
+                {
+                    number: '03',
+                    title: 'Brand Promotion',
+                    description: 'Thoughtful brand activations and refined presentation that introduce your labels to discerning audiences.Discover handpicked vintages, bold reds, and crisp whites delivered straight to your door. Explore curated tasting notes, food pairings, and exclusive releases crafted for everyday moments and special celebrations.',
+                    image: './assets/img/The Leela Palace Jaipur/IMG-20260910-WA0033.jpg',
+                    alt: 'Rising Spirits — Brand Promotion'
+                },
+                {
+                    number: '04',
+                    title: 'Events',
+                    description: 'Curated hospitality events and private gatherings that showcase fine wines and spirits in memorable settings.Experience our wines up close through intimate winemaker dinners, vertical tastings, and seasonal gatherings. Each event is thoughtfully curated to highlight the character of the vintage, the craft behind the bottle, and the people who bring it to life.',
+                    image: './assets/about-event.jpg',
+                    alt: 'Rising Spirits — Events'
+                },
+                {
+                    number: '05',
+                    title: 'Tastings',
+                    description: 'Guided tastings and pairing sessions that deepen appreciation and connect guests with every label. Our curated flights highlight distinct regions, varietals, and winemaking styles so you can see, smell, and taste what makes each wine unique. Book an intimate session with friends, join a themed tasting night, or reserve a spot before pours sell out.',
+                    image: './assets/img/Raj Mahal Palace Wine training/24th August 2026/WhatsApp Image 2026-08-24 at 18.17.31.jpeg',
+                    alt: 'Rising Spirits — Tastings'
+                }
+            ];
+
+            const stage = document.getElementById('wwd-pinned-stage');
+            const wrapper = document.getElementById('wwd-slides-wrapper');
+            if (!stage || !wrapper) return;
+
+            const slides = wwdServices.map((service, index) => {
+                const isImageRight = index % 2 === 1;
+                const imgOrderClass = isImageRight ? 'order-1 lg:order-2' : 'order-1 lg:order-1';
+                const textOrderClass = isImageRight ? 'order-2 lg:order-1' : 'order-2 lg:order-2';
+
+                const article = document.createElement('article');
+                article.id = `wwd-slide-${index}`;
+                article.className = 'wwd-scroll-slide w-full lg:absolute lg:inset-0 lg:px-[clamp(24px,8vw,160px)] flex items-center';
+
+                article.innerHTML = `
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-center lg:items-start gap-[clamp(24px,4.5vw,72px)]">
+
+                        <!-- Image Column -->
+                        <div class="${imgOrderClass} lg:col-span-6 w-full">
+                            <div class="wwd-slide-img-box w-full overflow-hidden rounded-[8px] border border-[#C6A15B]/25 bg-[#FAF7F0]">
+                                <img src="${encodeURI(service.image)}" alt="${service.alt}"
+                                    class="block w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(340px,56svh,620px)] object-cover object-center"
+                                    decoding="async">
+                            </div>
+                        </div>
+
+                        <!-- Text Column: Dark Heading + Light/Muted Content -->
+                        <div class="${textOrderClass} lg:col-span-6 w-full flex flex-col items-start justify-start lg:pt-[clamp(24px,4.5svh,56px)]">
+                            <div class="wwd-slide-text flex flex-col items-start">
+                                <h2 class="font-['Utopia_Std',Georgia,serif] font-normal text-[clamp(34px,4.6vw,84px)] leading-[1.06] tracking-[-0.03em] text-[#17392D]">
+                                    ${service.title}
+                                </h2>
+                                <p class="mt-[18px] sm:mt-[24px] text-[clamp(15px,1.25vw,21px)] font-normal leading-[1.65] text-[#626960] max-w-[44ch]">
+                                    ${service.description}
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+
+                wrapper.appendChild(article);
+                return article;
+            });
+
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            const mm = gsap.matchMedia();
+
+            mm.add(
+                {
+                    desktop: '(min-width: 1024px) and (min-height: 480px)',
+                    reducedMotion: '(prefers-reduced-motion: reduce)'
+                },
+                (context) => {
+                    const { desktop, reducedMotion } = context.conditions;
+
+                    // Mobile / Tablet / Reduced Motion: clean stacked layout
+                    if (!desktop || reducedMotion) {
+                        slides.forEach((slide) => {
+                            gsap.set(slide, { clearProps: 'all', autoAlpha: 1 });
+                            const imgBox = slide.querySelector('.wwd-slide-img-box');
+                            const textBox = slide.querySelector('.wwd-slide-text');
+                            gsap.set([imgBox, textBox], { clearProps: 'all', autoAlpha: 1 });
+                        });
+                        return;
+                    }
+
+                    // Desktop Pinned Single-Stage Scroll Transition
+                    slides.forEach((slide, i) => {
+                        const imgBox = slide.querySelector('.wwd-slide-img-box');
+                        const textBox = slide.querySelector('.wwd-slide-text');
+
+                        gsap.set(slide, {
+                            autoAlpha: i === 0 ? 1 : 0,
+                            zIndex: i === 0 ? 2 : 1,
+                            pointerEvents: i === 0 ? 'auto' : 'none'
+                        });
+
+                        gsap.set([imgBox, textBox], {
+                            y: i === 0 ? 0 : 18,
+                            autoAlpha: i === 0 ? 1 : 0,
+                            force3D: true
+                        });
+                    });
+
+                    const timeline = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: stage,
+                            start: 'top top',
+                            end: () => `+=${(slides.length - 1) * window.innerHeight * 1.15}`,
+                            pin: true,
+                            pinSpacing: true,
+                            scrub: 1.4,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true
+                        }
+                    });
+
+                    for (let i = 0; i < slides.length - 1; i++) {
+                        const currentSlide = slides[i];
+                        const nextSlide = slides[i + 1];
+
+                        const curImg = currentSlide.querySelector('.wwd-slide-img-box');
+                        const curText = currentSlide.querySelector('.wwd-slide-text');
+                        const nextImg = nextSlide.querySelector('.wwd-slide-img-box');
+                        const nextText = nextSlide.querySelector('.wwd-slide-text');
+
+                        // Hold briefly on current slide, then smoothly cross-fade to next
+                        timeline
+                            .to({}, { duration: 0.3 })
+                            .to([curImg, curText], {
+                                y: -18,
+                                autoAlpha: 0,
+                                duration: 0.75,
+                                ease: 'sine.inOut',
+                                force3D: true
+                            })
+                            .set(currentSlide, { autoAlpha: 0, zIndex: 1, pointerEvents: 'none' })
+                            .set(nextSlide, { autoAlpha: 1, zIndex: 2, pointerEvents: 'auto' })
+                            .fromTo(
+                                [nextImg, nextText],
+                                { y: 18, autoAlpha: 0 },
+                                {
+                                    y: 0,
+                                    autoAlpha: 1,
+                                    duration: 0.85,
+                                    stagger: 0.1,
+                                    ease: 'sine.out',
+                                    force3D: true
+                                },
+                                '<0.25'
+                            );
+                    }
+
+                    // Brief hold on the final slide before unpinning to footer
+                    timeline.to({}, { duration: 0.3 });
+
+                    return () => {
+                        slides.forEach((slide) => {
+                            gsap.set(slide, { clearProps: 'all' });
+                            const imgBox = slide.querySelector('.wwd-slide-img-box');
+                            const textBox = slide.querySelector('.wwd-slide-text');
+                            gsap.set([imgBox, textBox], { clearProps: 'all' });
+                        });
+                    };
+                }
+            );
+
+            let resizeTimer;
+            let lastW = window.innerWidth;
+            let lastH = window.innerHeight;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (lastW === window.innerWidth && Math.abs(lastH - window.innerHeight) <= 40) return;
+                    lastW = window.innerWidth;
+                    lastH = window.innerHeight;
+                    gsap.matchMediaRefresh();
+                    ScrollTrigger.refresh();
+                }, 180);
+            }, { passive: true });
+        })();
+    </script>
+
+</body>
+
+</html>
