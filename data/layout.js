@@ -1,4 +1,130 @@
 (function () {
+    // Age Gate Check for New Visitors
+    const AGE_STORAGE_KEY = 'rs_age_verified';
+    let isAgeVerified = false;
+    try {
+        isAgeVerified = localStorage.getItem(AGE_STORAGE_KEY) === 'true';
+    } catch (e) {
+        isAgeVerified = false;
+    }
+
+    if (!isAgeVerified) {
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const gate = document.createElement('div');
+        gate.id = 'age-gate-overlay';
+        gate.setAttribute('role', 'dialog');
+        gate.setAttribute('aria-modal', 'true');
+        gate.setAttribute('aria-label', 'Age Verification');
+        gate.className =
+            'fixed inset-0 z-[9999] bg-[#17392D] text-[#F5F1E8] flex items-center justify-center p-[24px] overflow-y-auto';
+
+        gate.innerHTML = `
+            <img src="./assets/hero-event.jpg" alt="" aria-hidden="true"
+                class="fixed inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none">
+            <div class="fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(23,57,45,0.68)_0%,rgba(13,34,26,0.94)_100%)] pointer-events-none"
+                aria-hidden="true"></div>
+            <div class="relative z-10 w-full max-w-[760px] mx-auto px-[16px] py-[32px] text-center">
+                <img src="./assets/img/logo-transparent.png" alt="Rising Spirits Logo"
+                    class="w-[64px] sm:w-[76px] aspect-square object-contain mx-auto mb-[24px]">
+                <h2 class="font-['Utopia_Std',Georgia,serif] text-[clamp(24px,3.6vw,44px)] font-normal uppercase tracking-[0.14em] leading-[1.28] text-[#F5F1E8]">
+                    Hello There,<br>
+                    Welcome To <span class="italic text-[#C6A15B]">Rising Spirits</span>
+                </h2>
+                <p class="mt-[16px] text-[14px] sm:text-[17px] leading-[1.6] text-[#F5F1E8]/85 max-w-[46ch] mx-auto">
+                    Please enter your birthdate as you need to be of legal drinking age:
+                </p>
+                <form id="age-gate-form" class="mt-[36px] sm:mt-[44px] flex flex-col items-center" novalidate>
+                    <div class="flex items-end justify-center gap-[10px] sm:gap-[16px]">
+                        <input id="age-gate-day" type="text" inputmode="numeric" maxlength="2" placeholder="DATE"
+                            aria-label="Birth Day"
+                            class="w-[78px] sm:w-[110px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                        <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
+                        <input id="age-gate-month" type="text" inputmode="numeric" maxlength="2" placeholder="MONTH"
+                            aria-label="Birth Month"
+                            class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                        <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
+                        <input id="age-gate-year" type="text" inputmode="numeric" maxlength="4" placeholder="YEAR"
+                            aria-label="Birth Year"
+                            class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                    </div>
+                    <button type="submit"
+                        class="mt-[36px] sm:mt-[44px] px-[34px] py-[11px] border border-[#C6A15B]/60 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] text-[15px] sm:text-[17px] tracking-[0.14em] uppercase rounded-[4px] cursor-pointer transition-colors duration-300">
+                        Enter
+                    </button>
+                    <p id="age-gate-error" class="hidden mt-[18px] text-[14px] text-[#C6A15B] leading-[1.5]"></p>
+                </form>
+                <p class="mt-[36px] text-[12px] text-[#F5F1E8]/55 leading-[1.5]">
+                    By entering, you confirm you are of legal drinking age and agree to enjoy responsibly.
+                </p>
+            </div>
+        `;
+
+        document.body.appendChild(gate);
+
+        const gateForm = document.getElementById('age-gate-form');
+        const dayInput = document.getElementById('age-gate-day');
+        const monthInput = document.getElementById('age-gate-month');
+        const yearInput = document.getElementById('age-gate-year');
+        const errorMsg = document.getElementById('age-gate-error');
+
+        function bindDigits(input, maxLen, nextInput) {
+            input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, maxLen);
+                if (input.value.length === maxLen && nextInput) {
+                    nextInput.focus();
+                }
+            });
+        }
+
+        bindDigits(dayInput, 2, monthInput);
+        bindDigits(monthInput, 2, yearInput);
+        bindDigits(yearInput, 4, null);
+
+        gateForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            errorMsg.classList.add('hidden');
+
+            const day = parseInt(dayInput.value, 10);
+            const month = parseInt(monthInput.value, 10);
+            const year = parseInt(yearInput.value, 10);
+            const currentYear = new Date().getFullYear();
+
+            if (!day || !month || !year || year < 1900 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
+                errorMsg.textContent = 'Please enter a valid birthdate (DD / MM / YYYY).';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            const dob = new Date(year, month - 1, day);
+            if (dob.getFullYear() !== year || dob.getMonth() !== month - 1 || dob.getDate() !== day) {
+                errorMsg.textContent = 'Please enter a valid calendar date.';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const mDiff = today.getMonth() - dob.getMonth();
+            if (mDiff < 0 || (mDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+
+            if (age < 21) {
+                errorMsg.textContent = 'We’re sorry — you must be at least 21 years old to access Rising Spirits.';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                localStorage.setItem(AGE_STORAGE_KEY, 'true');
+            } catch (err) { }
+            document.body.style.overflow = prevOverflow;
+            gate.remove();
+        });
+    }
+
     const path = window.location.pathname.toLowerCase();
     const isAboutPage = path.endsWith('/about-us.html') || path.endsWith('about-us.html');
     const isPartnersPage = path.endsWith('/our-partners.html') || path.endsWith('our-partners.html');
@@ -225,5 +351,51 @@
                 </div>
             </div>
         </footer>`;
+    }
+
+    // Shared Scroll-Reveal for Hero Descriptions (.hero-scroll-description)
+    const heroDescriptions = document.querySelectorAll('.hero-scroll-description');
+    if (heroDescriptions.length > 0) {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+            heroDescriptions.forEach((el) => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+        } else if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+            heroDescriptions.forEach((el) => {
+                const triggerSection = el.closest('section') || el;
+                gsap.fromTo(
+                    el,
+                    { opacity: 0, y: 28 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: triggerSection,
+                            start: 'top+=10 top',
+                            end: 'top+=160 top',
+                            scrub: 0.5
+                        }
+                    }
+                );
+            });
+        } else {
+            const updateHeroDescriptions = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const progress = Math.min(Math.max((scrollTop - 10) / 150, 0), 1);
+                const translateY = (1 - progress) * 28;
+                heroDescriptions.forEach((el) => {
+                    el.style.opacity = progress.toFixed(3);
+                    el.style.transform = `translateY(${translateY.toFixed(2)}px)`;
+                });
+            };
+            window.addEventListener('scroll', updateHeroDescriptions, { passive: true });
+            window.addEventListener('load', updateHeroDescriptions);
+            updateHeroDescriptions();
+        }
     }
 })();
