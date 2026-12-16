@@ -12,6 +12,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+    <!-- Font Awesome Icons CDN -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <!-- GSAP CDN -->
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1046,7 +1050,8 @@
 
                             <div>
                                 <p class="text-[11px] uppercase tracking-[0.18em] text-[#94743C]">Email</p>
-                                <a href="mailto:info@risingspirits.in"
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@risingspirits.in"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="mt-[4px] inline-block break-all text-[15px] sm:text-[16px] text-[#17392D] hover:text-[#C6A15B] transition-colors">
                                     info@risingspirits.in
                                 </a>
@@ -1072,35 +1077,27 @@
                         <!-- Social Links -->
                         <div class="mt-[24px] sm:mt-[28px] flex flex-wrap items-center gap-[20px] sm:gap-[28px]">
 
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            <a href="https://www.instagram.com/risingspirits.rajasthan/" target="_blank"
+                                rel="noopener noreferrer"
                                 class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
-                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
-                                    viewBox="0 0 24 24" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                                    <circle cx="12" cy="12" r="4" />
-                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                                </svg>
-                                <span>Instagram</span>
+                                <i class="fa-brands fa-square-instagram text-[26px]" aria-hidden="true"></i>
                             </a>
 
                             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
                                 class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
-                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
-                                    viewBox="0 0 24 24" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                                    <path stroke-linecap="round" d="M8 11v5M8 8v.5M12 16v-5m0 2a2.5 2.5 0 0 1 5 0v3" />
-                                </svg>
-                                <span>LinkedIn</span>
+                                <i class="fa-brands fa-linkedin text-[24px]" aria-hidden="true"></i>
                             </a>
 
                             <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
                                 class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
-                                <svg class="w-[16px] h-[16px]" fill="none" stroke="currentColor" stroke-width="1.6"
-                                    viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z" />
-                                </svg>
-                                <span>Facebook</span>
+                                <i class="fa-brands fa-facebook text-[24px]" aria-hidden="true"></i>
+
+                            </a>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=Jaipur+Rajasthan+India"
+                                target="_blank" rel="noopener noreferrer" aria-label="Location"
+                                class="inline-flex items-center gap-[8px] text-[12px] uppercase tracking-[0.14em] text-[#17392D]/85 hover:text-[#C6A15B] transition-colors">
+                                <i class="fa-solid fa-location-dot text-[24px]" aria-hidden="true"></i>
                             </a>
 
                         </div>
@@ -1120,35 +1117,45 @@
                             <form id="contact-form"
                                 class="mt-[22px] sm:mt-[26px] flex flex-col gap-[16px] sm:gap-[18px]">
 
-                                <div>
-                                    <label for="contact-name"
-                                        class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
-                                        Full Name
-                                    </label>
-                                    <input id="contact-name" name="name" type="text" required placeholder="Your name"
-                                        class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
-                                </div>
-
-                                <div
-                                    class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-1 min-[1280px]:grid-cols-2 gap-[16px]">
+                                <div class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-[16px]">
                                     <div>
-                                        <label for="contact-email"
+                                        <label for="contact-name"
                                             class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
-                                            Email Address
+                                            Full Name
                                         </label>
-                                        <input id="contact-email" name="email" type="email" required
-                                            placeholder="you@example.com"
+                                        <input id="contact-name" name="name" type="text" required
+                                            placeholder="Your name"
                                             class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
                                     </div>
 
                                     <div>
                                         <label for="contact-phone"
                                             class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
-                                            Phone / Company
+                                            Phone Number
                                         </label>
-                                        <input id="contact-phone" name="phone" type="text" placeholder="+91 00000 00000"
+                                        <input id="contact-phone" name="phone" type="tel" placeholder="+91 00000 00000"
                                             class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
                                     </div>
+                                </div>
+
+                                <div>
+                                    <label for="contact-email"
+                                        class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                        Email Address
+                                    </label>
+                                    <input id="contact-email" name="email" type="email" required
+                                        placeholder="you@example.com"
+                                        class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label for="contact-subject"
+                                        class="block text-[12px] uppercase tracking-[0.12em] text-[#17392D]/80 mb-[6px]">
+                                        Subject
+                                    </label>
+                                    <input id="contact-subject" name="subject" type="text" required
+                                        placeholder="Subject of your enquiry"
+                                        class="w-full bg-white/80 border border-[#17392D]/20 focus:border-[#C6A15B] focus:outline-none rounded-[6px] px-[14px] py-[11px] text-[16px] text-[#242824] placeholder:text-[#242824]/45 transition-colors">
                                 </div>
 
                                 <div>
@@ -1163,7 +1170,7 @@
 
                                 <div class="pt-[4px]">
                                     <button type="submit"
-                                        class="w-full inline-flex items-center justify-center gap-[10px] bg-[#17392D] hover:bg-[#204c3c] text-[#F5F1E8] hover:text-[#C6A15B] text-[13px] uppercase tracking-[0.14em] font-semibold py-[14px] px-[24px] rounded-[6px] cursor-pointer transition-colors">
+                                        class="w-full inline-flex items-center justify-center gap-[10px] bg-[#C6A15B] hover:bg-[#b5914b] text-[#242824] text-[13px] uppercase tracking-[0.14em] font-semibold py-[14px] px-[24px] rounded-[6px] cursor-pointer transition-colors">
                                         <span>Send Enquiry</span>
                                         <span aria-hidden="true">&#8599;</span>
                                     </button>

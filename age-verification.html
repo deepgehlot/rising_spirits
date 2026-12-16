@@ -22,132 +22,139 @@
     </style>
 </head>
 
-<body
-    class="relative m-0 min-h-[100svh] font-['Utopia_Std',Georgia,serif] font-normal bg-[#17392D] text-[#F5F1E8]
+<body class="relative m-0 min-h-[100svh] font-['Utopia_Std',Georgia,serif] font-normal bg-[#17392D] text-[#F5F1E8]
     antialiased flex items-center justify-center overflow-hidden">
 
-        <!-- Dark Atmospheric Background -->
-        <img src="./assets/hero-event.jpg" alt="" aria-hidden="true"
-            class="fixed inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none">
-        <div class="fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(23,57,45,0.68)_0%,rgba(13,34,26,0.94)_100%)] pointer-events-none"
-            aria-hidden="true"></div>
+    <!-- Dark Atmospheric Background -->
+    <img src="./assets/hero-event.jpg" alt="" aria-hidden="true"
+        class="fixed inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none">
+    <div class="fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(23,57,45,0.68)_0%,rgba(13,34,26,0.94)_100%)] pointer-events-none"
+        aria-hidden="true"></div>
 
-        <main class="relative z-10 w-full max-w-[760px] mx-auto px-[24px] py-[40px] text-center">
+    <main class="relative z-10 w-full max-w-[760px] mx-auto px-[24px] py-[40px] text-center">
 
-            <img src="./assets/img/logo-transparent.png" alt="Rising Spirits Logo"
+        <img src="./assets/img/logo.png" alt="Rising Spirits Logo"
             class="w-[64px] sm:w-[76px] aspect-square object-contain mx-auto mb-[24px]">
 
-                <h1
-                    class="font-['Utopia_Std',Georgia,serif] text-[clamp(24px,3.6vw,44px)] font-normal uppercase tracking-[0.14em] leading-[1.28] text-[#F5F1E8]">
-                    Hello There,<br>
-                    Welcome To <span class="italic text-[#C6A15B]">Rising Spirits</span>
-                </h1>
+        <h1 class="font-['Utopia_Std',Georgia,serif] text-[clamp(32px,4.5vw,56px)] font-semibold leading-[1.08]
+            tracking-[-0.02em] text-[#F5F1E8]">
+            Hello There,<br>
+            Welcome to <span class="italic font-medium text-[#C6A15B]">Rising Spirits</span>
+        </h1>
 
-                <p class="mt-[16px] text-[14px] sm:text-[17px] leading-[1.6] text-[#F5F1E8]/85 max-w-[46ch] mx-auto">
-                    Please enter your birthdate as you need to be of legal drinking age:
-                </p>
+        <p
+            class="font-['Utopia_Std',Georgia,serif] mt-[16px] text-[15px] sm:text-[17px] leading-[1.6] text-[#F5F1E8]/85 max-w-[46ch] mx-auto">
+            Please enter your birthdate as you need to be of legal drinking age:
+        </p>
 
-                    <form id="age-gate-form" class="mt-[36px] sm:mt-[44px] flex flex-col items-center" novalidate>
+        <form id="age-gate-form"
+            class="mt-[36px] sm:mt-[44px] flex flex-col items-center font-['Utopia_Std',Georgia,serif]" novalidate>
 
-                            <!-- DATE / MONTH / YEAR Underline Inputs -->
-                            <div class="flex items-end justify-center gap-[10px] sm:gap-[16px]">
-                                <input id="age-day" type="text" inputmode="numeric" maxlength="2" placeholder="DATE"
-                                    aria-label="Birth Day"
-                                    class="w-[78px] sm:w-[110px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+            <!-- DATE / MONTH / YEAR Underline Inputs -->
+            <div class="flex items-end justify-center gap-[10px] sm:gap-[16px]">
+                <input id="age-day" type="text" inputmode="numeric" maxlength="2" placeholder="DATE"
+                    aria-label="Birth Day" class="font-['Utopia_Std',Georgia,serif] w-[78px] sm:w-[110px] bg-transparent border-0 border-b
+                    border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px]
+                    sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
 
-                                <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]"
-                                    aria-hidden="true">/</span>
+                <span class="font-['Utopia_Std',Georgia,serif] text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55
+                pb-[4px]" aria-hidden="true">/</span>
 
-                                <input id="age-month" type="text" inputmode="numeric" maxlength="2" placeholder="MONTH"
-                                    aria-label="Birth Month"
-                                    class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                <input id="age-month" type="text" inputmode="numeric" maxlength="2" placeholder="MONTH"
+                    aria-label="Birth Month" class="font-['Utopia_Std',Georgia,serif] w-[86px] sm:w-[118px] bg-transparent border-0 border-b
+                    border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px]
+                    sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
 
-                                <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]"
-                                    aria-hidden="true">/</span>
+                <span class="font-['Utopia_Std',Georgia,serif] text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55
+                pb-[4px]" aria-hidden="true">/</span>
+                <input id="age-year" type="text" inputmode="numeric" maxlength="4" placeholder="YEAR"
+                    aria-label="Birth Year" class="font-['Utopia_Std',Georgia,serif] w-[86px] sm:w-[118px] bg-transparent border-0 border-b
+                    border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px]
+                    sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+            </div>
 
-                                <input id="age-year" type="text" inputmode="numeric" maxlength="4" placeholder="YEAR"
-                                    aria-label="Birth Year"
-                                    class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
-                            </div>
+            <button type="submit" class="font-['Utopia_Std',Georgia,serif] mt-[36px] sm:mt-[44px] px-[34px] py-[11px] border
+                    border-[#C6A15B]/60 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] text-[15px]
+                    sm:text-[17px] tracking-[0.14em] uppercase rounded-[4px] cursor-pointer transition-colors
+                    duration-300">
+                Enter
+            </button>
 
-                            <button type="submit"
-                                class="mt-[36px] sm:mt-[44px] px-[34px] py-[11px] border border-[#C6A15B]/60 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] text-[15px] sm:text-[17px] tracking-[0.14em] uppercase rounded-[4px] cursor-pointer transition-colors duration-300">
-                                Enter
-                            </button>
+            <p id="age-error-msg"
+                class="font-['Utopia_Std',Georgia,serif] hidden mt-[18px] text-[14px] text-[#C6A15B] leading-[1.5]">
+            </p>
 
-                <p id="age-error-msg" class="hidden mt-[18px] text-[14px] text-[#C6A15B] leading-[1.5]"></p>
+        </form>
 
-                    </form>
+        <p class="font-['Utopia_Std',Georgia,serif] mt-[36px] text-[12px] text-[#F5F1E8]/55 leading-[1.5]">
+            By entering, you confirm you are of legal drinking age and agree to enjoy responsibly.
+        </p>
 
-                <p class="mt-[36px] text-[12px] text-[#F5F1E8]/55 leading-[1.5]">
-                    By entering, you confirm you are of legal drinking age and agree to enjoy responsibly.
-                </p>
+    </main>
 
-        </main>
+    <script>
+        (function () {
+            const form = document.getElementById('age-gate-form');
+            const dayInput = document.getElementById('age-day');
+            const monthInput = document.getElementById('age-month');
+            const yearInput = document.getElementById('age-year');
+            const errorMsg = document.getElementById('age-error-msg');
 
-        <script>
-            (function () {
-                const form = document.getElementById('age-gate-form');
-                const dayInput = document.getElementById('age-day');
-                const monthInput = document.getElementById('age-month');
-                const yearInput = document.getElementById('age-year');
-                const errorMsg = document.getElementById('age-error-msg');
+            function digitsOnly(input, maxLen, nextInput) {
+                input.addEventListener('input', () => {
+                    input.value = input.value.replace(/\D/g, '').slice(0, maxLen);
+                    if (input.value.length === maxLen && nextInput) {
+                        nextInput.focus();
+                    }
+                });
+            }
 
-                function digitsOnly(input, maxLen, nextInput) {
-                    input.addEventListener('input', () => {
-                        input.value = input.value.replace(/\D/g, '').slice(0, maxLen);
-                        if (input.value.length === maxLen && nextInput) {
-                            nextInput.focus();
-                        }
-                    });
+            digitsOnly(dayInput, 2, monthInput);
+            digitsOnly(monthInput, 2, yearInput);
+            digitsOnly(yearInput, 4, null);
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                errorMsg.classList.add('hidden');
+
+                const day = parseInt(dayInput.value, 10);
+                const month = parseInt(monthInput.value, 10);
+                const year = parseInt(yearInput.value, 10);
+                const currentYear = new Date().getFullYear();
+
+                if (!day || !month || !year || year < 1900 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
+                    errorMsg.textContent = 'Please enter a valid birthdate (DD / MM / YYYY).';
+                    errorMsg.classList.remove('hidden');
+                    return;
                 }
 
-                digitsOnly(dayInput, 2, monthInput);
-                digitsOnly(monthInput, 2, yearInput);
-                digitsOnly(yearInput, 4, null);
+                const dob = new Date(year, month - 1, day);
+                if (dob.getFullYear() !== year || dob.getMonth() !== month - 1 || dob.getDate() !== day) {
+                    errorMsg.textContent = 'Please enter a valid calendar date.';
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
 
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    errorMsg.classList.add('hidden');
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const mDiff = today.getMonth() - dob.getMonth();
+                if (mDiff < 0 || (mDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
 
-                    const day = parseInt(dayInput.value, 10);
-                    const month = parseInt(monthInput.value, 10);
-                    const year = parseInt(yearInput.value, 10);
-                    const currentYear = new Date().getFullYear();
+                if (age < 21) {
+                    errorMsg.textContent = 'We’re sorry — you must be at least 21 years old to access Rising Spirits.';
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
 
-                    if (!day || !month || !year || year < 1900 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
-                        errorMsg.textContent = 'Please enter a valid birthdate (DD / MM / YYYY).';
-                        errorMsg.classList.remove('hidden');
-                        return;
-                    }
-
-                    const dob = new Date(year, month - 1, day);
-                    if (dob.getFullYear() !== year || dob.getMonth() !== month - 1 || dob.getDate() !== day) {
-                        errorMsg.textContent = 'Please enter a valid calendar date.';
-                        errorMsg.classList.remove('hidden');
-                        return;
-                    }
-
-                    const today = new Date();
-                    let age = today.getFullYear() - dob.getFullYear();
-                    const mDiff = today.getMonth() - dob.getMonth();
-                    if (mDiff < 0 || (mDiff === 0 && today.getDate() < dob.getDate())) {
-                        age--;
-                    }
-
-                    if (age < 21) {
-                        errorMsg.textContent = 'We’re sorry — you must be at least 21 years old to access Rising Spirits.';
-                        errorMsg.classList.remove('hidden');
-                        return;
-                    }
-
-                    try {
-                        localStorage.setItem('rs_age_verified', 'true');
-                    } catch (err) { }
-                    window.location.href = './index.html';
-                });
-            })();
-        </script>
+                try {
+                    localStorage.setItem('rs_age_verified', 'true');
+                } catch (err) { }
+                window.location.href = './index.html';
+            });
+        })();
+    </script>
 
 </body>
 

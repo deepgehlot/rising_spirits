@@ -25,37 +25,37 @@
                 class="fixed inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none">
             <div class="fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(23,57,45,0.68)_0%,rgba(13,34,26,0.94)_100%)] pointer-events-none"
                 aria-hidden="true"></div>
-            <div class="relative z-10 w-full max-w-[760px] mx-auto px-[16px] py-[32px] text-center">
-                <img src="./assets/img/logo-transparent.png" alt="Rising Spirits Logo"
+            <div class="relative z-10 w-full max-w-[760px] mx-auto px-[16px] py-[32px] text-center font-['Utopia_Std',Georgia,serif]">
+                <img src="./assets/img/logo.png" alt="Rising Spirits Logo"
                     class="w-[64px] sm:w-[76px] aspect-square object-contain mx-auto mb-[24px]">
-                <h2 class="font-['Utopia_Std',Georgia,serif] text-[clamp(24px,3.6vw,44px)] font-normal uppercase tracking-[0.14em] leading-[1.28] text-[#F5F1E8]">
+                <h2 class="font-['Utopia_Std',Georgia,serif] text-[clamp(32px,4.5vw,56px)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#F5F1E8]">
                     Hello There,<br>
-                    Welcome To <span class="italic text-[#C6A15B]">Rising Spirits</span>
+                    Welcome to <span class="italic font-medium text-[#C6A15B]">Rising Spirits</span>
                 </h2>
-                <p class="mt-[16px] text-[14px] sm:text-[17px] leading-[1.6] text-[#F5F1E8]/85 max-w-[46ch] mx-auto">
+                <p class="font-['Utopia_Std',Georgia,serif] mt-[16px] text-[15px] sm:text-[17px] leading-[1.6] text-[#F5F1E8]/85 max-w-[46ch] mx-auto">
                     Please enter your birthdate as you need to be of legal drinking age:
                 </p>
-                <form id="age-gate-form" class="mt-[36px] sm:mt-[44px] flex flex-col items-center" novalidate>
+                <form id="age-gate-form" class="mt-[36px] sm:mt-[44px] flex flex-col items-center font-['Utopia_Std',Georgia,serif]" novalidate>
                     <div class="flex items-end justify-center gap-[10px] sm:gap-[16px]">
                         <input id="age-gate-day" type="text" inputmode="numeric" maxlength="2" placeholder="DATE"
                             aria-label="Birth Day"
-                            class="w-[78px] sm:w-[110px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
-                        <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
+                            class="font-['Utopia_Std',Georgia,serif] w-[78px] sm:w-[110px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                        <span class="font-['Utopia_Std',Georgia,serif] text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
                         <input id="age-gate-month" type="text" inputmode="numeric" maxlength="2" placeholder="MONTH"
                             aria-label="Birth Month"
-                            class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
-                        <span class="text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
+                            class="font-['Utopia_Std',Georgia,serif] w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                        <span class="font-['Utopia_Std',Georgia,serif] text-[22px] sm:text-[28px] leading-none text-[#F5F1E8]/55 pb-[4px]" aria-hidden="true">/</span>
                         <input id="age-gate-year" type="text" inputmode="numeric" maxlength="4" placeholder="YEAR"
                             aria-label="Birth Year"
-                            class="w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
+                            class="font-['Utopia_Std',Georgia,serif] w-[86px] sm:w-[118px] bg-transparent border-0 border-b border-[#F5F1E8]/45 focus:border-[#C6A15B] focus:outline-none pb-[8px] text-center text-[13px] sm:text-[15px] tracking-[0.18em] text-[#F5F1E8] placeholder:text-[#F5F1E8]/60 transition-colors">
                     </div>
                     <button type="submit"
-                        class="mt-[36px] sm:mt-[44px] px-[34px] py-[11px] border border-[#C6A15B]/60 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] text-[15px] sm:text-[17px] tracking-[0.14em] uppercase rounded-[4px] cursor-pointer transition-colors duration-300">
+                        class="font-['Utopia_Std',Georgia,serif] mt-[36px] sm:mt-[44px] px-[34px] py-[11px] border border-[#C6A15B]/60 hover:bg-[#C6A15B] text-[#F5F1E8] hover:text-[#17392D] text-[15px] sm:text-[17px] tracking-[0.14em] uppercase rounded-[4px] cursor-pointer transition-colors duration-300">
                         Enter
                     </button>
-                    <p id="age-gate-error" class="hidden mt-[18px] text-[14px] text-[#C6A15B] leading-[1.5]"></p>
+                    <p id="age-gate-error" class="font-['Utopia_Std',Georgia,serif] hidden mt-[18px] text-[14px] text-[#C6A15B] leading-[1.5]"></p>
                 </form>
-                <p class="mt-[36px] text-[12px] text-[#F5F1E8]/55 leading-[1.5]">
+                <p class="font-['Utopia_Std',Georgia,serif] mt-[36px] text-[12px] text-[#F5F1E8]/55 leading-[1.5]">
                     By entering, you confirm you are of legal drinking age and agree to enjoy responsibly.
                 </p>
             </div>
@@ -169,8 +169,8 @@
                     </nav>
 
                     <!-- Center Logo -->
-                    <a href="${homePrefix}#home" class="flex items-center justify-center shrink-0">
-                        <img src="./assets/img/logo-transparent.png" alt="Rising Spirits Logo"
+                    <a href="./index.html" class="flex items-center justify-center shrink-0">
+                        <img src="./assets/img/logo.png" alt="Rising Spirits Logo"
                             class="w-[48px] sm:w-[56px] lg:w-[64px] aspect-square object-contain shrink-0">
                     </a>
 
@@ -298,23 +298,13 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[36px] sm:gap-[48px] lg:gap-[64px]">
                     <div>
-                        <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]">Our Partners</p>
-                        <ul class="flex flex-col gap-[8px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
-                            <li><a href="${homePrefix}#our-partners" class="hover:text-[#C6A15B] transition-colors">Grover Zampa Vineyards</a></li>
-                            <li><a href="${homePrefix}#our-partners" class="hover:text-[#C6A15B] transition-colors">Sonarys &amp; Co.</a></li>
-                            <li><a href="${homePrefix}#our-partners" class="hover:text-[#C6A15B] transition-colors">Himalaya Spirits</a></li>
-                            <li><a href="${homePrefix}#what-we-do" class="hover:text-[#C6A15B] transition-colors">Sales &amp; Distribution</a></li>
-                            <li><a href="${homePrefix}#our-work" class="hover:text-[#C6A15B] transition-colors">Events &amp; Tastings</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
                         <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]">Explore</p>
                         <ul class="flex flex-col gap-[8px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
                             <li><a href="${homePrefix}#home" class="hover:text-[#C6A15B] transition-colors">Home</a></li>
                             <li><a href="./about-us.html" class="hover:text-[#C6A15B] transition-colors">About Us</a></li>
                             <li><a href="./our-partners.html" class="hover:text-[#C6A15B] transition-colors">Our Partners</a></li>
                             <li><a href="./what-we-do.html" class="hover:text-[#C6A15B] transition-colors">What We Do</a></li>
+                            <li><a href="./our-work.html" class="hover:text-[#C6A15B] transition-colors">Our Work</a></li>
                             <li><a href="./contact-us.html" class="hover:text-[#C6A15B] transition-colors">Contact</a></li>
                         </ul>
                     </div>
@@ -324,7 +314,8 @@
                         <div class="flex flex-col gap-[14px] text-[16px] sm:text-[18px] leading-[1.5] text-[#F5F1E8]">
                             <div>
                                 <p class="font-medium text-[#F5F1E8]">Rising Spirits</p>
-                                <a href="mailto:info@risingspirits.in"
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@risingspirits.in"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="break-words text-[#F5F1E8]/85 hover:text-[#C6A15B] transition-colors">
                                     info@risingspirits.in
                                 </a>
@@ -336,17 +327,37 @@
                                     +91 98290 00000
                                 </a>
                             </div>
-                            <p class="text-[15px] sm:text-[16px] text-[#94743C]">Jaipur, Rajasthan, India</p>
+                            <div>
+                                <p class="font-medium text-[#F5F1E8]">Address</p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Jaipur+Rajasthan+India"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="break-words text-[#F5F1E8]/85 hover:text-[#C6A15B] transition-colors">
+                                    Jaipur, Rajasthan, India
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-[#C6A15B] mb-[14px]"></p>
+                        <div class="w-full h-[180px] sm:h-[200px] overflow-hidden rounded-[6px] border border-[#C6A15B]/30 bg-[#132f25]">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Jaipur,Rajasthan,India&t=m&z=11&output=embed"
+                                title="Rising Spirits Location Map"
+                                class="w-full h-full border-0 grayscale-[20%] contrast-[1.02]"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
                         </div>
                     </div>
                 </div>
 
                 <div
                     class="pt-[12px] border-t border-[#94743C]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-[12px] text-[12px] text-[#F5F1E8]/75">
-                    <p>&copy; 2026 Rising Spirits. All rights reserved.</p>
-                    <div class="flex flex-wrap items-center gap-[20px]">
-                        <a href="./contact-us.html" class="hover:text-[#C6A15B] transition-colors">Privacy Policy</a>
-                        <a href="./contact-us.html" class="hover:text-[#C6A15B] transition-colors">Terms &amp; Conditions</a>
+                    <p>&copy; ${new Date().getFullYear()} Rising Spirits. All rights reserved.</p>
+                    <div class="flex flex-wrap items-center gap-[5px]">
+                        <p>Design &amp; Develop By </p>
+                        <p> Shapebytes </p>
                     </div>
                 </div>
             </div>
@@ -397,5 +408,84 @@
             window.addEventListener('load', updateHeroDescriptions);
             updateHeroDescriptions();
         }
+    }
+
+    // Floating Quick-Contact Widget (Fixed across all pages)
+    if (!document.getElementById('rs-floating-contact')) {
+        const floatingWrap = document.createElement('div');
+        floatingWrap.id = 'rs-floating-contact';
+        floatingWrap.className = 'fixed bottom-[22px] right-[22px] sm:bottom-[28px] sm:right-[28px] z-[90] flex flex-col items-center gap-[12px]';
+
+        floatingWrap.innerHTML = `
+            <div id="rs-floating-actions"
+                class="flex flex-col items-center gap-[12px] pointer-events-none"
+                aria-hidden="true">
+                <a href="tel:+919829000000" aria-label="Call Rising Spirits"
+                    class="rs-float-item w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#F5F1E8] text-[#17392D] border border-[#C6A15B]/60 hover:bg-[#C6A15B] hover:text-[#17392D] shadow-[0_8px_24px_rgba(23,57,45,0.16)] flex items-center justify-center transition-all duration-300 ease-out"
+                    style="opacity: 0; transform: translateY(14px) scale(0.85); transition-delay: 100ms;">
+                    <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                </a>
+
+                <a href="https://wa.me/919829000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Rising Spirits"
+                    class="rs-float-item w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#F5F1E8] text-[#17392D] border border-[#C6A15B]/60 hover:bg-[#C6A15B] hover:text-[#17392D] shadow-[0_8px_24px_rgba(23,57,45,0.16)] flex items-center justify-center transition-all duration-300 ease-out"
+                    style="opacity: 0; transform: translateY(14px) scale(0.85); transition-delay: 50ms;">
+                    <svg class="w-[22px] h-[22px]" fill="currentColor" viewBox="0 0 448 512" aria-hidden="true">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                    </svg>
+                </a>
+
+                <a href="https://www.instagram.com/risingspirits.rajasthan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Rising Spirits"
+                    class="rs-float-item w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#F5F1E8] text-[#17392D] border border-[#C6A15B]/60 hover:bg-[#C6A15B] hover:text-[#17392D] shadow-[0_8px_24px_rgba(23,57,45,0.16)] flex items-center justify-center transition-all duration-300 ease-out"
+                    style="opacity: 0; transform: translateY(14px) scale(0.85); transition-delay: 0ms;">
+                    <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                </a>
+            </div>
+
+            <button id="rs-floating-toggle" type="button" aria-label="Open quick contact options" aria-expanded="false"
+                class="w-[52px] h-[52px] sm:w-[56px] sm:h-[56px] rounded-full bg-[#F5F1E8] text-[#17392D] border border-[#C6A15B]/75 hover:bg-[#C6A15B] hover:text-[#17392D] shadow-[0_10px_28px_rgba(23,57,45,0.18)] flex items-center justify-center cursor-pointer transition-all duration-300">
+                <svg id="rs-float-msg-icon" class="w-[24px] h-[24px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.084 2 11.123c0 2.796 1.38 5.297 3.553 6.968v3.13c0 .604.677.96 1.175.618l3.186-2.186A11.1 11.1 0 0 0 12 20.246c5.523 0 10-4.084 10-9.123S17.523 2 12 2Zm-4.25 6.85h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Zm0 3h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Zm0 3h5.5a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5Z" />
+                </svg>
+                <svg id="rs-float-close-icon" class="w-[22px] h-[22px] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        `;
+
+        document.body.appendChild(floatingWrap);
+
+        const toggleBtn = document.getElementById('rs-floating-toggle');
+        const actionsBox = document.getElementById('rs-floating-actions');
+        const actionItems = floatingWrap.querySelectorAll('.rs-float-item');
+        const msgIcon = document.getElementById('rs-float-msg-icon');
+        const closeIcon = document.getElementById('rs-float-close-icon');
+        let isFloatingOpen = false;
+
+        function setFloatingOpen(open) {
+            isFloatingOpen = open;
+            toggleBtn.setAttribute('aria-expanded', String(open));
+            toggleBtn.setAttribute('aria-label', open ? 'Close quick contact options' : 'Open quick contact options');
+            actionsBox.setAttribute('aria-hidden', String(!open));
+            actionsBox.classList.toggle('pointer-events-none', !open);
+            actionsBox.classList.toggle('pointer-events-auto', open);
+
+            msgIcon.classList.toggle('hidden', open);
+            closeIcon.classList.toggle('hidden', !open);
+
+            actionItems.forEach((item) => {
+                item.style.opacity = open ? '1' : '0';
+                item.style.transform = open ? 'translateY(0) scale(1)' : 'translateY(14px) scale(0.85)';
+            });
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            setFloatingOpen(!isFloatingOpen);
+        });
     }
 })();

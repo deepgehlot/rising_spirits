@@ -2585,58 +2585,21 @@
 
                             mobileTimeline.fromTo(
 
-                                firstDigit,
+                                [firstDigit, secondDigit, plus],
 
                                 {
-                                    yPercent: 110,
+                                    y: 28,
                                     autoAlpha: 0
                                 },
 
                                 {
-                                    yPercent: 0,
+                                    y: 0,
                                     autoAlpha: 1,
-                                    duration: 1,
-                                    ease: 'none'
+                                    duration: 0.6,
+                                    ease: 'power2.out'
                                 },
 
                                 0
-
-                            );
-
-                            mobileTimeline.fromTo(
-
-                                secondDigit,
-
-                                {
-                                    yPercent: -110,
-                                    autoAlpha: 0
-                                },
-
-                                {
-                                    yPercent: 0,
-                                    autoAlpha: 1,
-                                    duration: 1,
-                                    ease: 'none'
-                                },
-
-                                0
-
-                            );
-
-                            mobileTimeline.fromTo(
-
-                                plus,
-
-                                {
-                                    autoAlpha: 0,
-                                    scale: 0.7
-                                },
-
-                                {
-                                    autoAlpha: 1,
-                                    scale: 1,
-                                    duration: 0.4
-                                }
 
                             );
 
@@ -2708,35 +2671,13 @@
                         });
 
 
-                        // First digit comes from bottom
+                        // Simple vertical fade-in for 22+ matching heading & description
 
-                        gsap.set(firstDigit, {
+                        gsap.set([firstDigit, secondDigit, plus], {
 
-                            yPercent: 110,
-
-                            autoAlpha: 0
-
-                        });
-
-
-                        // Second digit comes from top
-
-                        gsap.set(secondDigit, {
-
-                            yPercent: -110,
+                            y: 28,
 
                             autoAlpha: 0
-
-                        });
-
-
-                        // Plus symbol
-
-                        gsap.set(plus, {
-
-                            autoAlpha: 0,
-
-                            scale: 0.7
 
                         });
 
@@ -2886,67 +2827,27 @@
                         timeline.addLabel('digits-reveal');
 
 
-                        // First 2: bottom to top
+                        // Simple vertical fade-in for 22+
 
                         timeline.to(
 
-                            firstDigit,
+                            [firstDigit, secondDigit, plus],
 
                             {
 
-                                yPercent: 0,
+                                y: 0,
 
                                 autoAlpha: 1,
 
-                                duration: settings.digitDuration,
+                                duration: 0.45,
 
-                                ease: 'power3.out'
+                                ease: 'power2.out'
 
                             },
 
                             'digits-reveal'
 
                         );
-
-
-                        // Second 2: top to bottom
-
-                        timeline.to(
-
-                            secondDigit,
-
-                            {
-
-                                yPercent: 0,
-
-                                autoAlpha: 1,
-
-                                duration: settings.digitDuration,
-
-                                ease: 'power3.out'
-
-                            },
-
-                            'digits-reveal'
-
-                        );
-
-
-                        // ==================================
-                        // STEP 04 - PLUS SYMBOL
-                        // ==================================
-
-                        timeline.to(plus, {
-
-                            autoAlpha: 1,
-
-                            scale: 1,
-
-                            duration: 0.4,
-
-                            ease: 'power2.out'
-
-                        });
 
 
                         // ==================================
